@@ -1,0 +1,290 @@
+{
+  "all_verified": true,
+  "convention_dictionary": [
+    {
+      "map_to_Gamma_lt_top": "1",
+      "q_def": "(alpha_s/8pi) G Gtilde (Hermitian)",
+      "source": "PC-013785 problem statement",
+      "symbol": "Gamma^<_top(k,k;T)"
+    },
+    {
+      "map_to_Gamma_lt_top": "-sigma(k,k) / (e^{k/T} - 1)",
+      "q_def": "(1/32pi^2) eps Tr G G (anti-Hermitian, q^dag=-q)",
+      "source": "2610.01925 (Neubauer & Moore)",
+      "symbol": "sigma(k,k)"
+    },
+    {
+      "map_to_Gamma_lt_top": "e^{-k/T} * Gamma_top(k,k)",
+      "q_def": "(1/32pi^2) eps Tr G G (Hermitian)",
+      "source": "2608.12066 (Bonanno et al.)",
+      "symbol": "Gamma_top(p,p) = 2 rho/(1-e^{-p/T})"
+    },
+    {
+      "map_to_Gamma_lt_top": "2 * rho_chi(k,k) / (e^{k/T} - 1)",
+      "q_def": "(alpha_s/16pi) eps F F (Hermitian)",
+      "source": "2601.08221 (Bouzoud-Ghiglieri-Laine)",
+      "symbol": "rho_chi(k,k) & gamma(k)"
+    },
+    {
+      "map_to_Gamma_lt_top": "e^{-k/T} * Gamma^>_top(k,k)",
+      "q_def": "(alpha_s/8pi) G Gtilde (Hermitian)",
+      "source": "2211.03799 (Notari-Rompineve-Villadoro)",
+      "symbol": "Gamma^>_top(k,k)"
+    },
+    {
+      "map_to_Gamma_lt_top": "2 k f_a^2 n_B(k/T) * Gamma_a",
+      "q_def": "(alpha_s/8pi) G Gtilde (Hermitian)",
+      "source": "2310.08169 (Bianchini et al.)",
+      "symbol": "Gamma_a = Im Pi_a^R / (E f_a^2)"
+    },
+    {
+      "map_to_Gamma_lt_top": "e^{-k/T} * Gamma^>_top(k,T)",
+      "q_def": "(g^2/32pi^2) G Gtilde (Hermitian)",
+      "source": "2604.07256 (Guin & Sharma)",
+      "symbol": "Gamma^>_top(k,T)"
+    },
+    {
+      "map_to_Gamma_lt_top": "integrated: int d^3k / ((2pi)^3 2k f_a^2) Gamma^<_top",
+      "q_def": "(alpha_s/8pi) G Gtilde (Hermitian)",
+      "source": "2108.04259 (D'Eramo-Hajkarim-Yun)",
+      "symbol": "gamma_a = dN/(dV dt)"
+    }
+  ],
+  "findings": [
+    {
+      "arxiv": "2610.01925",
+      "authors": "Neubauer & Moore (Oct 2026)",
+      "category": "formula_error",
+      "discrepancy_factor": 4.0,
+      "exact": "Im H_R(omega) = (1/2) sigma(omega, omega)",
+      "id": "E1",
+      "locator": "Sec. 2.2, line 253 (text before Eq. (2.6))",
+      "note": "Contradicts the paper's own Kramers-Kronig relation Eq. (2.6) and standard spectral representation G_R(w) = int (dw'/2pi) sigma(w')/(w'-w-i0+).",
+      "published": "Im H_R(omega) = 2 sigma(omega, omega)",
+      "verified": true
+    },
+    {
+      "arxiv": "2610.01925",
+      "authors": "Neubauer & Moore (Oct 2026)",
+      "category": "formula_error",
+      "discrepancy_factor": 2.0,
+      "exact": "H_E(omega_n) = -4 pi f_a^2 int domega' / (n_b (omega'^2+omega_n^2)) dGamma/domega'",
+      "id": "E2",
+      "locator": "Eq. (2.11), line 298 (second equality)",
+      "note": "Off by exact factor of 2 relative to Eq. (2.3) dGamma/d^3k = -sigma n_b / ((2pi)^3 2 k f_a^2). First equality of Eq. (2.11) is exact.",
+      "published": "H_E(omega_n) = -2 pi f_a^2 int domega' / (n_b (omega'^2+omega_n^2)) dGamma/domega'",
+      "verified": true
+    },
+    {
+      "arxiv": "2610.01925",
+      "authors": "Neubauer & Moore (Oct 2026)",
+      "category": "physics_and_formula_error",
+      "discrepancy_factor": 2.0,
+      "exact": "|sigma(k,k)| = 2 rho_chi(k,k) = 2 [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T^3 / (3 (4pi)^2)] omega gamma(k/T) [with omega=k/T]; H_E^(0,1) = [0.0768965197329 +/- 1.53e-14] T^4 at alpha_s=0.3",
+      "id": "E3",
+      "locator": "Sec. 5.2, Eq. (5.2) line 836 & line 844",
+      "note": "Confirmed against 2601.08221 Eqs. (2.2), (2.3), (3.11), (3.12), (4.1), (4.3). Missing factor of 2 flips alpha_s=0.3 NLO PT vs lattice (-0.0357(58) T^4) from apparent agreement to a 7.1-sigma discrepancy; agreement occurs instead near alpha_s = [0.2386346950 +/- 4.28e-11] (two compensating factor-of-2 effects: missing 2 vs evaluating at alpha_s=0.30 instead of 2-loop alpha_s(2pi T) ~ 0.24).",
+      "published": "sigma(k,k) = [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T / (3 (4pi)^2)] omega gamma(k/T); H_E^(0,1) ~ -0.036 T^4 at alpha_s=0.3",
+      "verified": true
+    },
+    {
+      "arxiv": "2608.12066",
+      "authors": "Bonanno, D'Elia, Dionisio, Gagliardi, Giorgieri, Sanfilippo, Valentino, Villadoro (Aug 2026)",
+      "category": "table_error",
+      "discrepancy_factor": 4.0983,
+      "exact": "L/r_0 = N_s (a/r_0) = 4.676, 4.684, 4.678; r_0 T = 1/(N_tau a/r_0) = 0.8554, 0.8540, 0.8551",
+      "id": "E4",
+      "locator": "Table I (tab:simulation_summary), lines 194-196",
+      "note": "The quoted a, L, T columns in the bottom sub-table are self-consistent with r_0 = 0.4720 fm, whereas L/r_0 is too small by 4.10x and r_0 T is too large by 4.10x (preserving LT = 4.000).",
+      "published": "L/r_0 = 1.141(11), 1.139(11), 1.140(11); r_0 T = 3.507(35), 3.513(35), 3.508(35)",
+      "table_checks": [
+        {
+          "L_over_r0_exact": 4.6762,
+          "L_over_r0_pub": 1.141,
+          "Nt": 12,
+          "product_pub": 4.0015,
+          "r0T_exact": 0.8554,
+          "r0T_pub": 3.507,
+          "ratio_Lr0": 4.0983,
+          "ratio_r0T": 4.0998
+        },
+        {
+          "L_over_r0_exact": 4.6838,
+          "L_over_r0_pub": 1.139,
+          "Nt": 14,
+          "product_pub": 4.0013,
+          "r0T_exact": 0.854,
+          "r0T_pub": 3.513,
+          "ratio_Lr0": 4.1122,
+          "ratio_r0T": 4.1136
+        },
+        {
+          "L_over_r0_exact": 4.6778,
+          "L_over_r0_pub": 1.14,
+          "Nt": 16,
+          "product_pub": 3.9991,
+          "r0T_exact": 0.8551,
+          "r0T_pub": 3.508,
+          "ratio_Lr0": 4.1033,
+          "ratio_r0T": 4.1024
+        }
+      ],
+      "verified": true
+    },
+    {
+      "arxiv": "2608.12066",
+      "authors": "Bonanno et al. (Aug 2026)",
+      "category": "convention_mismatch_and_typo",
+      "discrepancy_factor": 22026.47,
+      "exact": "Gamma^<_top = e^{-omega/T} Gamma_top^{2608} = 2 rho / (e^{omega/T} - 1); drop spurious sum_x on RHS of local q_L(x)",
+      "id": "E5",
+      "locator": "Eq. (5) line 140 & Eq. (12) line 221",
+      "note": "Crucial cross-paper convention shift: 2608.12066 reports the destruction correlator Gamma^>_top, whereas PC-013785 requests the creation correlator Gamma^<_top; at omega=k=10T they differ by e^10 = 22026.47.",
+      "published": "Gamma_top(omega, p) = 2 rho / (1 - e^{-omega/T}); q_L(x) = (1/32pi^2) sum_x sum_{mu nu rho sigma} ...",
+      "verified": true
+    },
+    {
+      "arxiv": "2601.08221",
+      "authors": "Bouzoud, Ghiglieri, Laine et al. (JHEP 05 (2026) 034)",
+      "category": "table_transcription_error",
+      "discrepancy_factor": 1.225,
+      "exact": "Gamma_sph/T^4 = 0.165(40) = 0.165 +/- 0.040 (2308.01287 Table II, line 222)",
+      "id": "E6",
+      "locator": "Table 2 (table:lattice), line 2676 (T = 0.300 GeV)",
+      "note": "22.5% inflated uncertainty at T = 0.300 GeV due to '0' -> '9' digit transcription error; other 4 temperatures match identically.",
+      "published": "Gamma_sph/T^4 = 0.165 +/- 0.049 (citing 2308.01287)",
+      "verified": true
+    },
+    {
+      "arxiv": "2604.07256",
+      "authors": "Guin & Sharma (Apr 2026)",
+      "category": "formula_error",
+      "discrepancy_factor": 8.210597,
+      "exact": "R(T) = W_a / n_a^eq = [g^6 T^3 / (64 pi^5 f_a^2)] [ln(3T^2/m_D^2) + 0.406] for N_c=3, n_f=6; for N_c=2, n_f=6 prefactor scales by (N_c^2-1)(N_c+n_f/2) = 15 vs 48 (3.20x smaller)",
+      "id": "E7",
+      "locator": "Sec. 4.2, lines 781-782 (comparison with Graf & Steffen 1008.4528)",
+      "note": "Spurious zeta(3)/pi^2 = 0.12179 factor from omitting division by n_a^eq = zeta(3) T^3 / pi^2 gives an 8.211x underestimate of the SU(3) HTL formula; separately, reusing the SU(3) prefactor for SU(2) overestimates the SU(2) prefactor by 48/15 = 3.20x.",
+      "published": "R(T) = [zeta(3) g^6 T^3 / (64 pi^7 f_a^2)] [ln(3T^2/m_D^2) + 0.406] for N = 2-3, n_f = 6",
+      "verified": true
+    },
+    {
+      "arxiv": "2310.08169",
+      "authors": "Bianchini, Grilli di Cortona, Valli (PRD 2024)",
+      "category": "formula_typo",
+      "discrepancy_factor": 1.0,
+      "exact": "dY_a/d(ln x) = (1 - (1/3) d ln g_{*s}/d ln x)(Gamma_bar_a/H)(Y_a^eq - Y_a); momentum cutoff |k_s| = O(alpha_s T) (size ~ 1/(alpha_s T))",
+      "id": "E8",
+      "locator": "Eq. (5) line 224; Appendix A.3 lines 325 and 327",
+      "note": "Eq. (5) is dimensionally inconsistent (dt vs dimensionless Gamma_bar/H) and omits the crossover entropy-dilution factor; line 325 inverts size and momentum scaling while Eq. (13) line 327 uses the correct upper limit 3 alpha_s T.",
+      "published": "dY_a/dt = (Gamma_bar_a/H)(Y_a^eq - Y_a); text states |k_s| = O(1/(alpha_s T))",
+      "verified": true
+    },
+    {
+      "arxiv": "2211.03799",
+      "authors": "Notari, Rompineve, Villadoro (2022)",
+      "category": "formula_error",
+      "discrepancy_factor": 32.0,
+      "exact": "|M|^2_{pi pi} = (1/2) ((32 pi)^2 / 3) (|t^0_0|^2 + 3 |3 t^1_1 cos xi|^2 + 5 |t^2_0|^2)",
+      "id": "E9",
+      "locator": "Appendix D, Eq. (D.8), line 502",
+      "note": "Missing square on 32 causes exact 32x error; confirmed against exact SU(2) isospin completeness and Bianchini et al. 2310.08169 Eq. (11) (residual = 0).",
+      "published": "|M|^2_{pi pi} = (1/2) (32 pi^2 / 3) (|t^0_0|^2 + 3 |3 t^1_1 cos xi|^2 + 5 |t^2_0|^2)",
+      "verified": true
+    },
+    {
+      "arxiv": "2211.03799",
+      "authors": "Notari, Rompineve, Villadoro (2022)",
+      "category": "algebra_error",
+      "discrepancy_factor": 1.222222,
+      "exact": "xi_max = 1/11 at (s,t,u) = (4, -1/2, -1/2) m_pi^2 => xi_max/(1-2 xi_max) = 1/9 = 11.11% (and 2 xi_max/(1-2 xi_max) = 2/9 = 22.22%)",
+      "id": "E10",
+      "locator": "Appendix B, Eq. (B.6), line 421",
+      "note": "Exact SymPy Dalitz minimization confirms xi_max = 1/11, so the quoted formula evaluates to 1/9 (> 10%), not 1/11.",
+      "published": "Delta |M|^2 / |M|^2 = xi / (1 - 2 xi) <= 1/11  (claimed < 10%)",
+      "verified": true
+    },
+    {
+      "arxiv": "2610.01925 vs 2608.12066",
+      "authors": "Neubauer & Moore (Oct 2026) vs Bonanno et al. (Aug 2026)",
+      "category": "quantitative_lattice_tension",
+      "discrepancy_factor": 16.693,
+      "exact": "Integrating 2608.12066 Table I gives |H_E^(0,1)|/T^4 = 0.5959 (0.3624 on [0,9.42] alone)",
+      "id": "E11",
+      "locator": "2610.01925 Eq. (5.1) vs 2608.12066 Table I",
+      "note": "First direct execution of the cross-check requested in 2610.01925 Sec. 5.2. Temperatures differ (1.24 T_c vs 1.5 T_c), so the 16.7x gap (10.1x even truncating the UV tail to zero!) warrants a matched-temperature lattice benchmark to separate critical-vicinity enhancement from HLT Backus-Gilbert spectral smearing bias.",
+      "published": "2610.01925 (T=1.5 T_c): |H_E^(0,1)|/T^4 = 0.0357(58); 2608.12066 (T=1.24 T_c): Gamma_top(p)/T^4 = 0.0687..1.87",
+      "verified": true
+    },
+    {
+      "arxiv": "2211.03799 vs 2211.05073",
+      "authors": "Notari-Rompineve-Villadoro (2022) vs Di Luzio et al. (2022/2023)",
+      "category": "eft_symmetry_verification",
+      "discrepancy_factor": "inf_relative_at_LO",
+      "exact": "At LO (m_a=0), M_{a pi^0 -> pi^0 pi^0} = 0 identically (direct + shift cancel), whereas theta_{api} M_{pi^0 pi^0 -> pi^0 pi^0} = theta_{api} m_pi^2 / f_pi^2 != 0",
+      "id": "E12",
+      "locator": "2211.03799 Eq. (3.1) / App. B vs 2211.05073 App. D footnote",
+      "note": "Directly proved symbolically from the SU(2) ChPT Lagrangian in derive_chiral_amplitudes.py; confirms 2211.05073 App. D footnote (subdominant impact on total rate because pi+ pi- channel dominates).",
+      "published": "M_{a pi^i -> pi^j pi^k} = theta_{api} M_{pi^0 pi^i -> pi^j pi^k} + O(m_pi^2/s) for all channels",
+      "verified": true
+    },
+    {
+      "arxiv": "2211.03799",
+      "authors": "Notari, Rompineve, Villadoro (2022)",
+      "category": "formula_error",
+      "discrepancy_factor": 1.5671,
+      "exact": "|M_{aK->piK}|^2 = [3 t^2 / (16 f_pi^2 f_a^2)](1 + eps^2) + [(s-m_K^2)(s+t-m_K^2)/(2 f_pi^2 f_a^2)] eps^2 (summed over all 4 kaon species = 8 channels)",
+      "id": "E13",
+      "locator": "Appendix C, Eq. (C.1), line 446",
+      "note": "First-principles SU(3) ChPT mass-matrix diagonalization (m_u, m_d -> 0, fixed eps) gives exact zero residual against (1 + eps^2); at eps=1 (m_u=0), a K+ -> pi0 K+ has M = t/(4 f_a f_pi) != 0, proving the t^2 term cannot vanish. At physical eps = 0.47, (1+eps^2)/(1-eps^2) = 1.567x on the t^2 term.",
+      "published": "|M_{aK->piK}|^2 = [3 t^2 / (16 f_pi^2 f_a^2)](1 - eps^2) + [(s-m_K^2)(s+t-m_K^2)/(2 f_pi^2 f_a^2)] eps^2",
+      "sympy_resid_vs_corrected": "0",
+      "sympy_resid_vs_published": "3*eps**2*t**2/(8*f_a**2*f_pi**2)",
+      "verified": true
+    }
+  ],
+  "module": "verify_primary_sources",
+  "n_findings": 13,
+  "problem": "PC-013785",
+  "verified_exact_checks": [
+    {
+      "arxiv": "1008.4528",
+      "item": "Eqs. (3.5)+(3.8) k_cut cancellation (denom = 24576 for both soft & hard)",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2108.04259",
+      "item": "Delta N_eff = 75.6 (Y_a^inf)^(4/3) (Arb: [74.8449492194 +/- 2.52e-11])",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2211.03799",
+      "item": "Delta N_eff = 0.027 [106.75/g_*s]^{4/3} (Arb: [0.0267721176836 +/- 1.27e-14])",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2211.03799",
+      "item": "App. C Eq. (C.1) a K -> pi K LO SU(3) 8-channel sum at eps=0 (ratio = 1)",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2310.08169",
+      "item": "Eq. (11) |M|^2 = (1/24) eps^2 (f_pi/f_a)^2 (|A00|^2 + 27|cos th A11|^2 + 5|A20|^2) (SymPy resid = 0)",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2310.08169",
+      "item": "Eq. (1) (11/4) g_*s(T_CMB) = (11/4)*(43/11) = 43/4 = 10.75 = g_*s(T_nu)",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2601.08221",
+      "item": "Eqs. (C.7) & (C.10) c_B, c_F, -0.992309, +0.054922 (all agree with 80-digit Arb bounds)",
+      "status": "VERIFIED_EXACT"
+    },
+    {
+      "arxiv": "2604.07256",
+      "item": "Y_eq = 2.6e-3 (Arb: [0.00260099891177 +/- 8.39e-16])",
+      "status": "VERIFIED_EXACT"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "bouzoud_ghiglieri_laine_2601_08221_appC": {
+    "N_B": 8000,
+    "N_F": 16001,
+    "c_B": "[-0.2920850 +/- 6.14e-8]",
+    "c_B_agrees_6sig": true,
+    "c_B_diff": "[+/- 6.14e-8]",
+    "c_B_published": "-0.292085",
+    "c_F": "[0.0484891 +/- 5.86e-8]",
+    "c_F_agrees_7sig": true,
+    "c_F_diff": "[+/- 5.86e-8]",
+    "c_F_published": "0.0484891",
+    "c_NLO_soft_factor": "[0.7328334013747925 +/- 3.58e-18]",
+    "c_UV_Nc": "[-0.992309 +/- 2.14e-7]",
+    "c_UV_Nc_agrees_6dp": true,
+    "c_UV_Nc_diff": "[+/- 2.14e-7]",
+    "c_UV_Nc_published": "-0.992309",
+    "c_UV_Nf": "[-0.0549225 +/- 5.36e-8]",
+    "c_UV_Nf_agrees_6dp": true,
+    "c_UV_Nf_diff": "[-5e-7 +/- 5.36e-8]",
+    "c_UV_Nf_published": "-0.054922",
+    "zeta3": "[1.2020569031595942854 +/- 2.64e-22]",
+    "zeta3_prime": "[-0.1981262429 +/- 7.92e-11]"
+  },
+  "cosmology_constants": {
+    "Delta_Neff_106p75_vs_0p027": "[0.0267721176836 +/- 1.27e-14]",
+    "Delta_Neff_61p75_T600MeV": "[0.0559430741371 +/- 3.92e-15]",
+    "Y_eq_106p75_vs_2p6e_3": "[0.00260099891177 +/- 8.39e-16]",
+    "c_Y_2108_04259_vs_75p6": "[74.8449492194 +/- 2.52e-11]",
+    "c_Y_modern_g3p93": "[75.3792024360 +/- 3.61e-11]",
+    "g_s_CMB_instant": "[3.90909090909 +/- 9.10e-13]",
+    "g_s_nu_instant": "10.7500000000"
+  },
+  "far_IR_slope_eqC9": {
+    "Nf_0": "[-1.4166666666667 +/- 3.34e-14]",
+    "Nf_3": "-1.0000000000000",
+    "Nf_4": "[-0.91666666666667 +/- 3.34e-15]"
+  },
+  "graf_steffen_1008_4528": {
+    "SU3_over_SU2_pref_ratio": "3.2",
+    "Wa_pref_SU2_nf6": "120/24576 = 5/1024",
+    "Wa_pref_SU3_nf6": "384/24576 = 1/64",
+    "guin_sharma_2604_07256_R_underestimate_factor": "[8.2105966657212 +/- 3.53e-14]",
+    "hard_analytic_const": "[3.372313 +/- 4.37e-7]",
+    "hard_kcut_denom": 24576,
+    "kcut_cancels_exact": true,
+    "soft_kcut_denom": 24576,
+    "soft_plus_hard_const": "[1.993313 +/- 4.37e-7]",
+    "yield_TP_coeff_vs_18p6": "[18.90284766 +/- 4.54e-9]",
+    "yield_TP_log_num_vs_1p501": "[1.500401223 +/- 4.31e-10]",
+    "zeta2_prime_over_zeta2": "[-0.5699610 +/- 4.96e-8]"
+  },
+  "module": "arb_perturbative_certs",
+  "neubauer_moore_2610_01925_vs_2601_08221": {
+    "H012_NLO_half_at_as030": "[0.0256321732443 +/- 5.07e-15]",
+    "H012_NLO_true_at_as030": "[0.0512643464886 +/- 1.02e-14]",
+    "H01_NLO_half_at_as030": "[0.0384482598665 +/- 4.25e-14]",
+    "H01_NLO_true_at_as030": "[0.0768965197329 +/- 1.53e-14]",
+    "alpha_s_match_half_central": "[0.2934588815 +/- 3.09e-11]",
+    "alpha_s_match_true_central": "[0.2386346950 +/- 4.28e-11]",
+    "alpha_s_match_true_minus1sig": "[0.2262873399 +/- 4.94e-13]",
+    "alpha_s_match_true_plus1sig": "[0.2496275749 +/- 4.82e-11]",
+    "z_score_half_vs_lat_at_as030": "[0.47383791 +/- 2.00e-9]",
+    "z_score_true_vs_lat_at_as030": "[7.1028482 +/- 2.99e-8]"
+  },
+  "precision_dps": 80,
+  "problem": "PC-013785"
+}

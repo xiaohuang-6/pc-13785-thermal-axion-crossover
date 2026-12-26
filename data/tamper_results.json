@@ -1,0 +1,89 @@
+{
+  "baseline_ok": true,
+  "problem": "PC-013785",
+  "rejected": 16,
+  "status": "16/16",
+  "tests": [
+    {
+      "reason": "SU(2) api_0pp_LO_resid != 0",
+      "rejected": true,
+      "test": "t01_corrupt_su2_resid"
+    },
+    {
+      "reason": "Bose-symmetry cancellation not proven",
+      "rejected": true,
+      "test": "t02_drop_bose_cancel"
+    },
+    {
+      "reason": "Dalitz xi/(1-2xi) != 1/9",
+      "rejected": true,
+      "test": "t03_revert_dalitz_to_1_11"
+    },
+    {
+      "reason": "NRV Eq.(D.8) ratio != 32",
+      "rejected": true,
+      "test": "t04_corrupt_nrv_eqD8_ratio"
+    },
+    {
+      "reason": "Bianchini Eq.(11) resid != 0",
+      "rejected": true,
+      "test": "t05_corrupt_bianchini_resid"
+    },
+    {
+      "reason": "Arb c_B/c_F agreement failed",
+      "rejected": true,
+      "test": "t06_fail_arb_cb_cf"
+    },
+    {
+      "reason": "Arb c_UV_Nc/c_UV_Nf agreement failed",
+      "rejected": true,
+      "test": "t07_fail_arb_cuv"
+    },
+    {
+      "reason": "Graf-Steffen k_cut cancellation failed",
+      "rejected": true,
+      "test": "t08_break_gs_kcut_cancel"
+    },
+    {
+      "reason": "Delta_4 K_n != 0",
+      "rejected": true,
+      "test": "t09_corrupt_laplacian_4D"
+    },
+    {
+      "reason": "p=0 1-moment duality certificate violated",
+      "rejected": true,
+      "test": "t10_violate_1m_duality_C0"
+    },
+    {
+      "reason": "p=0 2-moment duality certificate violated",
+      "rejected": true,
+      "test": "t11_violate_2m_duality_line"
+    },
+    {
+      "reason": "Stieltjes ratio R_012 out of (0,1)",
+      "rejected": true,
+      "test": "t12_violate_stieltjes_R012"
+    },
+    {
+      "reason": "Primary source findings count or verification flag invalid",
+      "rejected": true,
+      "test": "t13_drop_primary_finding"
+    },
+    {
+      "reason": "Boltzmann Delta_Neff out of physical bounds",
+      "rejected": true,
+      "test": "t14_unphysical_boltz_dneff"
+    },
+    {
+      "reason": "SHA-256 mismatch for LICENSE",
+      "rejected": true,
+      "test": "fs_t15_manifest_sha256_mismatch"
+    },
+    {
+      "reason": "Forbidden bytecode file present: evil.pyc",
+      "rejected": true,
+      "test": "fs_t16_forbidden_pyc_file"
+    }
+  ],
+  "total": 16
+}

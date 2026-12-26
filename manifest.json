@@ -1,0 +1,82 @@
+{
+  "file_count": 19,
+  "files": {
+    "LICENSE": {
+      "bytes": 652,
+      "sha256": "aeece54236fb99aefe51a125b5373f866c515c199669eba96e65f65075e170ae"
+    },
+    "README.md": {
+      "bytes": 3945,
+      "sha256": "ab22fa32f8019237a6c806cf3ec013a515b46e0c7b037e5e23edea72ebf3963c"
+    },
+    "data/arb_perturbative_certs.json": {
+      "bytes": 2833,
+      "sha256": "932c73c55326a6304528411f8be284e13df69b2675aa7b96cef697f87f7460ee"
+    },
+    "data/chiral_derivation_audit.json": {
+      "bytes": 3781,
+      "sha256": "93aa8f58beb74ad612a149a47fd84d049a60ebb14c084aab584723108234cc08"
+    },
+    "data/crossover_boltzmann_map.json": {
+      "bytes": 38298,
+      "sha256": "514276b50f66b0f10ecfbf1248c360ffee43b84ccab253e252ceff307a0e666b"
+    },
+    "data/euclidean_lightcone_bounds.json": {
+      "bytes": 14320,
+      "sha256": "b328a4d88ab0cd986db256af0a77e12581739439d57614307814b8db0c5c51b3"
+    },
+    "data/primary_source_audit.json": {
+      "bytes": 14100,
+      "sha256": "7dd72d2fb85ed8ffd7b8010679ae967a58ae8f488849a8fb8ec1d49f398cc9de"
+    },
+    "data/tamper_results.json": {
+      "bytes": 2235,
+      "sha256": "b9e41e9053d7d392514e15ba4b68c4736969715ea12436e75451eeb1f65d8c57"
+    },
+    "log.md": {
+      "bytes": 5706,
+      "sha256": "fc9ade75a2de0cc5fdb0bf9c81faf07b6dd227821853a88c0eb6ceaf2092d56e"
+    },
+    "proof.md": {
+      "bytes": 22506,
+      "sha256": "9141bf02c7672cc289289ff8ba3f7fd4a85b336305951598305cc396bbd7bdaf"
+    },
+    "submission/arb_perturbative_certs.py": {
+      "bytes": 16558,
+      "sha256": "b512ca43b2c6eef127c0dfbca9b5e31cbcfc8502ed94b5a0db9859d09191335e"
+    },
+    "submission/build_manifest.py": {
+      "bytes": 1602,
+      "sha256": "49dc468bbb6feac5b7d8d5683ded2deaa97244489bb4e7c00390e75dbd05f6d0"
+    },
+    "submission/crossover_boltzmann_map.py": {
+      "bytes": 20964,
+      "sha256": "e63e950c1fd61f186e0c81b44a496825284dc7963928f1cda9b0178f70cba61f"
+    },
+    "submission/derive_chiral_amplitudes.py": {
+      "bytes": 40043,
+      "sha256": "92547c7a4109d258c2f040ad738e319c799f90233b84603fc7d4ae2868a2be80"
+    },
+    "submission/euclidean_lightcone_bounds.py": {
+      "bytes": 20743,
+      "sha256": "218b72afdab53ffb0059ee1f53f93a18e2a15c42606336f7886b20b3462ced0e"
+    },
+    "submission/tamper_suite.py": {
+      "bytes": 10100,
+      "sha256": "4b682d03c0427b5cbb18159068630c4b4e79577fb8be261c135dcf7a74b38e8f"
+    },
+    "submission/verify_primary_sources.py": {
+      "bytes": 21956,
+      "sha256": "1a55414351e8916c51c8f1d87adcf64526553bf19dd8db13a449933f846daae9"
+    },
+    "trace/events.jsonl": {
+      "bytes": 4314,
+      "sha256": "860d573e192edddb57daedbd75a70f7200216c3b099d90d566e71d2c31c6b95c"
+    },
+    "verify.sh": {
+      "bytes": 3198,
+      "sha256": "d5e47df99769bc9be0966f8483458011878b8371969a5d81dd4ba71c1188f0dc"
+    }
+  },
+  "problem": "PC-013785"
+}

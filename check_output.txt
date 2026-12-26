@@ -1,0 +1,62 @@
+[1/6] Running first-principles SymPy SU(2) and SU(3) ChPT derivations
+Wrote data/chiral_derivation_audit.json
+  SU(2) pipi_00pp_LO_resid = 0, kin4_resid = 0
+  SU(2) api_0pp_LO_resid = 0
+  SU(2) api_000_bose_cancellation_proven = True
+  SU(2) dalitz xi_max = 1/11, xi/(1-2xi) = 1/9 (0.111111)
+  SU(2) pw_exact / NRV Eq.(D.8) = 32
+  SU(2) Bianchini Eq.(11) resid = 0
+  SU(3) deriv vs mass basis diff = eps**2*(-m_K**4/2 + m_K**2*s + m_K**2*t/2 - s**2/2 - s*t/2 - 3*t**2/16)/(f_a**2*f_pi**2)
+  SU(3) 8ch deriv = 3*t**2/(16*f_a**2*f_pi**2)
+  SU(3) 8ch mass  = (8*eps**2*m_K**4 - 16*eps**2*m_K**2*s - 8*eps**2*m_K**2*t + 8*eps**2*s**2 + 8*eps**2*s*t + 3*eps**2*t**2 + 3*t**2)/(16*f_a**2*f_pi**2)
+  SU(3) ratio 8ch/NRV (eps=0,1) = (1, -3*t**2/(8*(m_K**2 - s)*(-m_K**2 + s + t)))
+[2/6] Running outward-rounded python-flint Arb (80 dps) high-T perturbative certifications
+Wrote data/arb_perturbative_certs.json
+  c_B = [-0.2920850 +/- 6.14e-8] (pub -0.292085, agrees=True)
+  c_F = [0.0484891 +/- 5.86e-8] (pub 0.0484891, agrees=True)
+  c_UV_Nc = [-0.992309 +/- 2.14e-7] (pub -0.992309, agrees=True)
+  c_UV_Nf = [-0.0549225 +/- 5.36e-8] (pub 0.054922, agrees=True)
+  GS k_cut exact cancel = True
+  GS yield coeff = [18.90284766 +/- 4.54e-9] (pub 18.6), log num = [1.500401223 +/- 4.31e-10] (pub 1.501)
+  2604.07256 R(T) factor = [8.2105966657212 +/- 3.53e-14]
+  2610.01925 |H01_true|(0.30) = [0.0768965197329 +/- 1.53e-14] (z=[7.1028482 +/- 2.99e-8])
+  alpha_s match (true) = [0.2386346950 +/- 4.28e-11]
+[3/6] Running Stieltjes/Markov Euclidean-to-lightcone duality bounds & lattice cross-check
+Wrote data/euclidean_lightcone_bounds.json
+  Delta_4 K_n resid = 0, S^3 O(w^2)=0, O(w^4)=0
+  p=0 1-moment cert = True, C0/4pi = [0.0552502233313 +/- 1.83e-14]
+  p=0 2-moment R=0.4258 cert = True, bound/4pi = [0.0240232405233 +/- 3.22e-15]
+  p=1 1-moment cert = True, C1/4pi = [0.139727922766 +/- 1.68e-13]
+  kappa_eff UB (1m central / 2m central / 1m +1sig) = 0.01619 / 0.00704 / 0.01883
+  2608.12066 M1 |H01|/T4 = 0.5959 (band=0.3624, ratio=16.693x)
+[4/6] Running crossover momentum-resolved map, pion unitarity ceiling, and Boltzmann Delta N_eff
+Wrote data/crossover_boltzmann_map.json
+  Peak phi_M [0.1,10] rel band = 1.357 at T=0.23 GeV, k/T=10.0
+  Pion unitarity ceil at T=150 MeV, k/T=1.0: 1.9666e-01 (unit/LO=93.6507)
+  Boltz m_a=0.08 eV [momentum_resolved, phi_M=1.0]: DeltaN_eff=0.12784, dist=0.9756
+  Boltz m_a=0.08 eV [averaged, phi_M=1.0]: DeltaN_eff=0.13102, dist=1.0027
+  Boltz m_a=0.08 eV [hard_nlo_only, phi_M=1.0]: DeltaN_eff=0.08305, dist=1.0205
+  Boltz m_a=0.08 eV [momentum_resolved, phi_M=0.1]: DeltaN_eff=0.10938, dist=0.9756
+  Boltz m_a=0.08 eV [momentum_resolved, phi_M=10.0]: DeltaN_eff=0.13458, dist=0.9910
+  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.01619485159]: DeltaN_eff=0.07172, dist=1.0178
+  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.007041651446]: DeltaN_eff=0.05599, dist=1.0444
+[5/6] Running cross-literature convention unification & E1-E13 primary-source audit
+Wrote data/primary_source_audit.json: n_findings=13, all_verified=True
+  E1 [2610.01925]: formula_error factor=4.0 verified=True
+  E2 [2610.01925]: formula_error factor=2.0 verified=True
+  E3 [2610.01925]: physics_and_formula_error factor=2.0 verified=True
+  E4 [2608.12066]: table_error factor=4.0983 verified=True
+  E5 [2608.12066]: convention_mismatch_and_typo factor=22026.47 verified=True
+  E6 [2601.08221]: table_transcription_error factor=1.225 verified=True
+  E7 [2604.07256]: formula_error factor=8.210597 verified=True
+  E8 [2310.08169]: formula_typo factor=1.0 verified=True
+  E9 [2211.03799]: formula_error factor=32.0 verified=True
+  E10 [2211.03799]: algebra_error factor=1.222222 verified=True
+  E11 [2610.01925 vs 2608.12066]: quantitative_lattice_tension factor=16.693 verified=True
+  E12 [2211.03799 vs 2211.05073]: eft_symmetry_verification factor=inf_relative_at_LO verified=True
+  E13 [2211.03799]: formula_error factor=1.5671 verified=True
+[6/6] Building deterministic SHA-256 manifest and running 16/16 tamper suite
+Wrote manifest.json (19 files)
+TAMPER_TESTS_REJECTED=16/16
+PYC_COUNT=0
+{"C0_1m_over_4pi": "[0.0552502233313 +/- 1.83e-14]", "api_000_bose_cancel": true, "boltz_0p08_dneff": 0.127841, "c_B_agrees": true, "c_F_agrees": true, "classification": "partial_result", "dalitz_xi_over_1m2xi": "1/9", "gs_kcut_cancel": true, "kappa_eff_UB_1m_c": "[0.01619485159 +/- 8.72e-13]", "kappa_eff_UB_2m_c": "[0.007041651446 +/- 1.08e-13]", "lap4_K_n_resid": "0", "nm_H01_true_as030": "[0.0768965197329 +/- 1.53e-14]", "nm_alpha_s_match": "[0.2386346950 +/- 4.28e-11]", "nrv_eqD8_ratio": "32", "primary_findings": 13, "problem": "PC-013785", "ratio_2608_m1_to_2610": 16.693, "status": "PASS", "tamper_rejected": "16/16"}
