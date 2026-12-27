@@ -262,6 +262,64 @@ def certify_graf_steffen_and_cosmo() -> dict:
                 hi = mid
         return arb.union(lo, hi)
 
+    # Pure-glue (Nc=3, Nf=0) MS-bar beta function:
+    #   mu^2 d alpha_s / d mu^2 = -beta_0 alpha_s^2 - beta_1 alpha_s^3
+    # with beta_0 = 11/(4 pi) and beta_1 = 51/(8 pi^2) (= 102/(16 pi^2)), so beta_1/beta_0^2 = 102/121.
+    beta0 = arb(11) / (4 * pi)
+    beta1 = arb(51) / (8 * pi**2)
+    b1_over_b0sq = beta1 / (beta0**2)
+    b1_over_b0 = beta1 / beta0
+    tc_over_lambda = arb("1.24")
+    t_over_tc = arb("1.5")
+    t_over_lambda = t_over_tc * tc_over_lambda
+
+    def alpha_s_1loop_pg(mu_over_t: arb) -> arb:
+        L = 2 * (mu_over_t * t_over_lambda).log()
+        return 1 / (beta0 * L)
+
+    def alpha_s_2loop_asymp_pg(mu_over_t: arb) -> arb:
+        L = 2 * (mu_over_t * t_over_lambda).log()
+        return (1 / (beta0 * L)) * (1 - b1_over_b0sq * L.log() / L)
+
+    def alpha_s_2loop_exact_pg(mu_over_t: arb) -> arb:
+        # Exact implicit 2-loop integral with standard MS-bar Lambda convention:
+        #   ln(mu^2 / Lambda_MSbar^2) = 1/(beta_0 alpha_s) + (beta_1/beta_0^2) ln(beta_0 alpha_s / (1 + (beta_1/beta_0) alpha_s))
+        L = 2 * (mu_over_t * t_over_lambda).log()
+        lo, hi = arb("0.01"), arb("1.0")
+        for _ in range(160):
+            mid = (lo + hi) / 2
+            lhs = 1 / (beta0 * mid) + b1_over_b0sq * (beta0 * mid / (1 + b1_over_b0 * mid)).log()
+            if lhs > L:
+                lo = mid
+            else:
+                hi = mid
+        return arb.union(lo, hi)
+
+    def eval_scale_row(label: str, mu_over_t: arb, prescription: str, als_val: arb) -> dict:
+        h_true = H01_NLO_pure_glue(als_val, True)
+        h_half = H01_NLO_pure_glue(als_val, False)
+        z_true = (h_true - arb("0.0357")) / arb("0.0058")
+        z_half = (h_half - arb("0.0357")) / arb("0.0058")
+        mE_T = (4 * pi * als_val).sqrt()
+        return {
+            "mu_label": label,
+            "mu_over_T": arb_interval_str(mu_over_t, 12),
+            "mu_over_Lambda_MSbar": arb_interval_str(mu_over_t * t_over_lambda, 10),
+            "prescription": prescription,
+            "alpha_s": arb_interval_str(als_val, 10),
+            "mE_over_T": arb_interval_str(mE_T, 10),
+            "H01_const_gamma2pi_true_T4": arb_interval_str(h_true, 10),
+            "z_score_true_vs_lat": arb_interval_str(z_true, 7),
+            "H01_const_gamma2pi_half_T4": arb_interval_str(h_half, 10),
+            "z_score_half_vs_lat": arb_interval_str(z_half, 7),
+        }
+
+    scale_rows = []
+    for label, mult in [("pi T", pi), ("2 pi T", 2 * pi), ("4 pi T", 4 * pi)]:
+        scale_rows.append(eval_scale_row(label, mult, "1loop_MSbar", alpha_s_1loop_pg(mult)))
+        scale_rows.append(eval_scale_row(label, mult, "2loop_MSbar_exact_implicit", alpha_s_2loop_exact_pg(mult)))
+        scale_rows.append(eval_scale_row(label, mult, "2loop_MSbar_asymptotic", alpha_s_2loop_asymp_pg(mult)))
+
     als_match_true = solve_als(0.0357, True)
     als_match_true_lo = solve_als(0.0357 - 0.0058, True)
     als_match_true_hi = solve_als(0.0357 + 0.0058, True)
@@ -272,6 +330,12 @@ def certify_graf_steffen_and_cosmo() -> dict:
     H012_half_030 = (arb(2) / 3) * H01_half_030
     z_score_true_030 = (H01_true_030 - arb("0.0357")) / arb("0.0058")
     z_score_half_030 = (H01_half_030 - arb("0.0357")) / arb("0.0058")
+
+    # Quick lookup for swing ratios pi T / 4 pi T
+    by_key = {(r["mu_label"], r["prescription"]): r for r in scale_rows}
+    swing_1l = arb(by_key[("pi T", "1loop_MSbar")]["H01_const_gamma2pi_true_T4"]) / arb(by_key[("4 pi T", "1loop_MSbar")]["H01_const_gamma2pi_true_T4"])
+    swing_2le = arb(by_key[("pi T", "2loop_MSbar_exact_implicit")]["H01_const_gamma2pi_true_T4"]) / arb(by_key[("4 pi T", "2loop_MSbar_exact_implicit")]["H01_const_gamma2pi_true_T4"])
+    swing_2la = arb(by_key[("pi T", "2loop_MSbar_asymptotic")]["H01_const_gamma2pi_true_T4"]) / arb(by_key[("4 pi T", "2loop_MSbar_asymptotic")]["H01_const_gamma2pi_true_T4"])
 
     return {
         "graf_steffen_1008_4528": {
@@ -298,6 +362,25 @@ def certify_graf_steffen_and_cosmo() -> dict:
             "Delta_Neff_61p75_T600MeV": arb_interval_str(dneff_61p75, 12),
         },
         "neubauer_moore_2610_01925_vs_2601_08221": {
+            "pure_glue_MSbar_inputs": {
+                "Nc": 3,
+                "Nf": 0,
+                "T_over_Tc": "1.5",
+                "Tc_over_Lambda_MSbar": "1.24",
+                "T_over_Lambda_MSbar": "1.86",
+                "beta0_exact": "11/(4*pi)",
+                "beta0": arb_interval_str(beta0, 12),
+                "beta1_exact": "51/(8*pi^2)",
+                "beta1": arb_interval_str(beta1, 12),
+                "beta1_over_beta0_sq_exact": "102/121",
+                "beta1_over_beta0_sq": arb_interval_str(b1_over_b0sq, 12),
+                "rge_convention": "mu^2 d alpha_s / d mu^2 = -beta_0 alpha_s^2 - beta_1 alpha_s^3; exact 2-loop: ln(mu^2/Lambda_MSbar^2) = 1/(beta_0 alpha_s) + (beta_1/beta_0^2) ln(beta_0 alpha_s / (1 + (beta_1/beta_0) alpha_s)); asymptotic 2-loop: alpha_s = [1/(beta_0 L)][1 - (beta_1/beta_0^2) ln(L)/L]",
+                "revision_note": "Correction (revision 1): alpha_s(2 pi T) ~ 0.23-0.24 for pure glue at 1.5 T_c is the ONE-loop value (0.23234), NOT two-loop. Two-loop MS-bar gives alpha_s(2 pi T) = 0.17283 (exact implicit) / 0.16890 (asymptotic), where constant-gamma(2 pi) with the factor of 2 gives |H_E^(0,1)|/T^4 = 0.01223 (-4.05 sigma) / 0.01133 (-4.20 sigma) vs lattice 0.0357(58). The missing factor of 2 in Eq. (5.2) is reported independently; the earlier claimed two-loop resolution/match is withdrawn.",
+            },
+            "scale_dependence_mu_pi_2pi_4pi_T": scale_rows,
+            "scale_swing_piT_over_4piT_1loop": arb_interval_str(swing_1l, 7),
+            "scale_swing_piT_over_4piT_2loop_exact": arb_interval_str(swing_2le, 7),
+            "scale_swing_piT_over_4piT_2loop_asymp": arb_interval_str(swing_2la, 7),
             "H01_NLO_true_at_as030": arb_interval_str(H01_true_030, 12),
             "H01_NLO_half_at_as030": arb_interval_str(H01_half_030, 12),
             "H012_NLO_true_at_as030": arb_interval_str(H012_true_030, 12),
@@ -344,8 +427,11 @@ def main() -> None:
     print(f"  GS k_cut exact cancel = {gs_cosmo['graf_steffen_1008_4528']['kcut_cancels_exact']}")
     print(f"  GS yield coeff = {gs_cosmo['graf_steffen_1008_4528']['yield_TP_coeff_vs_18p6']} (pub 18.6), log num = {gs_cosmo['graf_steffen_1008_4528']['yield_TP_log_num_vs_1p501']} (pub 1.501)")
     print(f"  2604.07256 R(T) factor = {gs_cosmo['graf_steffen_1008_4528']['guin_sharma_2604_07256_R_underestimate_factor']}")
-    print(f"  2610.01925 |H01_true|(0.30) = {gs_cosmo['neubauer_moore_2610_01925_vs_2601_08221']['H01_NLO_true_at_as030']} (z={gs_cosmo['neubauer_moore_2610_01925_vs_2601_08221']['z_score_true_vs_lat_at_as030']})")
-    print(f"  alpha_s match (true) = {gs_cosmo['neubauer_moore_2610_01925_vs_2601_08221']['alpha_s_match_true_central']}")
+    nm = gs_cosmo["neubauer_moore_2610_01925_vs_2601_08221"]
+    print(f"  2610.01925 |H01_true|(0.30) = {nm['H01_NLO_true_at_as030']} (z={nm['z_score_true_vs_lat_at_as030']})")
+    print(f"  alpha_s algebraic match root (true, const-gamma) = {nm['alpha_s_match_true_central']}")
+    for row in nm["scale_dependence_mu_pi_2pi_4pi_T"]:
+        print(f"  MS-bar pg (1.5Tc, Tc/Lam=1.24) {row['mu_label']:6s} [{row['prescription']:26s}]: alpha_s={row['alpha_s']}, |H01_const|={row['H01_const_gamma2pi_true_T4']} (z={row['z_score_true_vs_lat']})")
 
 
 if __name__ == "__main__":

@@ -78,12 +78,12 @@
     {
       "arxiv": "2610.01925",
       "authors": "Neubauer & Moore (Oct 2026)",
-      "category": "physics_and_formula_error",
+      "category": "formula_error",
       "discrepancy_factor": 2.0,
       "exact": "|sigma(k,k)| = 2 rho_chi(k,k) = 2 [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T^3 / (3 (4pi)^2)] omega gamma(k/T) [with omega=k/T]; H_E^(0,1) = [0.0768965197329 +/- 1.53e-14] T^4 at alpha_s=0.3",
       "id": "E3",
       "locator": "Sec. 5.2, Eq. (5.2) line 836 & line 844",
-      "note": "Confirmed against 2601.08221 Eqs. (2.2), (2.3), (3.11), (3.12), (4.1), (4.3). Missing factor of 2 flips alpha_s=0.3 NLO PT vs lattice (-0.0357(58) T^4) from apparent agreement to a 7.1-sigma discrepancy; agreement occurs instead near alpha_s = [0.2386346950 +/- 4.28e-11] (two compensating factor-of-2 effects: missing 2 vs evaluating at alpha_s=0.30 instead of 2-loop alpha_s(2pi T) ~ 0.24).",
+      "note": "Confirmed against 2601.08221 Eqs. (2.2), (2.3), (3.11), (3.12), (4.1), (4.3). Reported independently, the missing factor of 2 in Eq. (5.2) (plus T vs T^3 typo) shifts the alpha_s=0.30 constant-gamma(2 pi) estimate from [0.0384482598665 +/- 4.25e-14] T^4 (z=[0.47383791 +/- 2.00e-9]) to [0.0768965197329 +/- 1.53e-14] T^4 (z=[7.1028482 +/- 2.99e-8]) vs lattice |H_E^(0,1)|/T^4 = 0.0357(58). Revision 1 withdraws the earlier claim of a two-loop resolution at alpha_s(2 pi T) ~ 0.24: for pure glue (Nc=3, Nf=0, beta_0=11/(4 pi), beta_1=51/(8 pi^2)) at T=1.5 T_c with T_c/Lambda_MSbar=1.24, alpha_s(2 pi T) = [0.2323406368 +/- 8.86e-12] is the ONE-loop value (matching root alpha_s_match = [0.2386346950 +/- 4.28e-11], 1-sigma [[0.2262873399 +/- 4.94e-13], [0.2496275749 +/- 4.82e-11]]). Two-loop MS-bar gives alpha_s(2 pi T) = [0.1728251544 +/- 5.00e-12] (exact implicit; |H01|/T^4=[0.01222705919 +/- 2.63e-12], z=[-4.047059 +/- 2.40e-7]) or [0.1688987023 +/- 4.07e-11] (asymptotic; |H01|/T^4=[0.01133418805 +/- 3.48e-12], z=[-4.201002 +/- 6.10e-8]), ~4 sigma below lattice. Scale scan mu = (pi, 2 pi, 4 pi) T at 2 loops spans [0.03043195175 +/- 4.48e-12] / [0.01222705919 +/- 2.63e-12] / [0.006129443506 +/- 9.19e-14] (exact implicit) and [0.02982326590 +/- 1.56e-12] / [0.01133418805 +/- 3.48e-12] / [0.005647095842 +/- 3.81e-13] (asymptotic).",
       "published": "sigma(k,k) = [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T / (3 (4pi)^2)] omega gamma(k/T); H_E^(0,1) ~ -0.036 T^4 at alpha_s=0.3",
       "verified": true
     },

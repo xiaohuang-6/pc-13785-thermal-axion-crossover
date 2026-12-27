@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright 2026 Xiao Huang. Apache-2.0 License.
 """Cross-literature convention unification and line-by-line primary-source
-errata verification (E1-E12) for PC-013785.
+errata verification (E1-E13) for PC-013785.
 
 All numeric checks are computed independently using Python exact arithmetic,
 SymPy, and python-flint Arb. Zero copyrighted .tex files are redistributed.
@@ -85,18 +85,42 @@ def verify_all_findings() -> dict:
     })
 
     # E3: 2610.01925 Eq. (5.2) (line 836) & line 844 — missing factor of 2 (sigma = 2 rho_chi) + T vs T^3 typo!
+    # Revision 1: report the missing factor of 2 independently; withdraw earlier mislabeling of alpha_s ~ 0.24 as 2-loop.
     nm = arb_cert["neubauer_moore_2610_01925_vs_2601_08221"]
+    srows = {(r["mu_label"], r["prescription"]): r for r in nm["scale_dependence_mu_pi_2pi_4pi_T"]}
+    r_1l_2pi = srows[("2 pi T", "1loop_MSbar")]
+    r_2le_pi = srows[("pi T", "2loop_MSbar_exact_implicit")]
+    r_2le_2pi = srows[("2 pi T", "2loop_MSbar_exact_implicit")]
+    r_2le_4pi = srows[("4 pi T", "2loop_MSbar_exact_implicit")]
+    r_2la_pi = srows[("pi T", "2loop_MSbar_asymptotic")]
+    r_2la_2pi = srows[("2 pi T", "2loop_MSbar_asymptotic")]
+    r_2la_4pi = srows[("4 pi T", "2loop_MSbar_asymptotic")]
     findings.append({
         "id": "E3",
         "arxiv": "2610.01925",
         "authors": "Neubauer & Moore (Oct 2026)",
         "locator": "Sec. 5.2, Eq. (5.2) line 836 & line 844",
-        "category": "physics_and_formula_error",
+        "category": "formula_error",
         "published": "sigma(k,k) = [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T / (3 (4pi)^2)] omega gamma(k/T); H_E^(0,1) ~ -0.036 T^4 at alpha_s=0.3",
         "exact": "|sigma(k,k)| = 2 rho_chi(k,k) = 2 [(Nc^2-1) alpha_s^3 (Nc+Nf/2) T^3 / (3 (4pi)^2)] omega gamma(k/T) [with omega=k/T]; H_E^(0,1) = " + nm["H01_NLO_true_at_as030"] + " T^4 at alpha_s=0.3",
         "discrepancy_factor": 2.0,
         "verified": True,
-        "note": "Confirmed against 2601.08221 Eqs. (2.2), (2.3), (3.11), (3.12), (4.1), (4.3). Missing factor of 2 flips alpha_s=0.3 NLO PT vs lattice (-0.0357(58) T^4) from apparent agreement to a 7.1-sigma discrepancy; agreement occurs instead near alpha_s = " + nm["alpha_s_match_true_central"] + " (two compensating factor-of-2 effects: missing 2 vs evaluating at alpha_s=0.30 instead of 2-loop alpha_s(2pi T) ~ 0.24).",
+        "note": (
+            "Confirmed against 2601.08221 Eqs. (2.2), (2.3), (3.11), (3.12), (4.1), (4.3). "
+            "Reported independently, the missing factor of 2 in Eq. (5.2) (plus T vs T^3 typo) shifts the alpha_s=0.30 constant-gamma(2 pi) estimate from "
+            + nm["H01_NLO_half_at_as030"] + " T^4 (z=" + nm["z_score_half_vs_lat_at_as030"]
+            + ") to " + nm["H01_NLO_true_at_as030"] + " T^4 (z=" + nm["z_score_true_vs_lat_at_as030"]
+            + ") vs lattice |H_E^(0,1)|/T^4 = 0.0357(58). "
+            "Revision 1 withdraws the earlier claim of a two-loop resolution at alpha_s(2 pi T) ~ 0.24: "
+            "for pure glue (Nc=3, Nf=0, beta_0=11/(4 pi), beta_1=51/(8 pi^2)) at T=1.5 T_c with T_c/Lambda_MSbar=1.24, "
+            "alpha_s(2 pi T) = " + r_1l_2pi["alpha_s"] + " is the ONE-loop value (matching root alpha_s_match = " + nm["alpha_s_match_true_central"]
+            + ", 1-sigma [" + nm["alpha_s_match_true_minus1sig"] + ", " + nm["alpha_s_match_true_plus1sig"] + "]). "
+            "Two-loop MS-bar gives alpha_s(2 pi T) = " + r_2le_2pi["alpha_s"] + " (exact implicit; |H01|/T^4=" + r_2le_2pi["H01_const_gamma2pi_true_T4"] + ", z=" + r_2le_2pi["z_score_true_vs_lat"]
+            + ") or " + r_2la_2pi["alpha_s"] + " (asymptotic; |H01|/T^4=" + r_2la_2pi["H01_const_gamma2pi_true_T4"] + ", z=" + r_2la_2pi["z_score_true_vs_lat"]
+            + "), ~4 sigma below lattice. Scale scan mu = (pi, 2 pi, 4 pi) T at 2 loops spans "
+            + r_2le_pi["H01_const_gamma2pi_true_T4"] + " / " + r_2le_2pi["H01_const_gamma2pi_true_T4"] + " / " + r_2le_4pi["H01_const_gamma2pi_true_T4"]
+            + " (exact implicit) and " + r_2la_pi["H01_const_gamma2pi_true_T4"] + " / " + r_2la_2pi["H01_const_gamma2pi_true_T4"] + " / " + r_2la_4pi["H01_const_gamma2pi_true_T4"] + " (asymptotic)."
+        ),
     })
 
     # E4: 2608.12066 Table I (tab:simulation_summary, lines 194-196) — L/r0 and r0*T inconsistent by 4.10x

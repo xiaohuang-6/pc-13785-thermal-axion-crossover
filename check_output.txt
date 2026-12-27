@@ -20,7 +20,16 @@ Wrote data/arb_perturbative_certs.json
   GS yield coeff = [18.90284766 +/- 4.54e-9] (pub 18.6), log num = [1.500401223 +/- 4.31e-10] (pub 1.501)
   2604.07256 R(T) factor = [8.2105966657212 +/- 3.53e-14]
   2610.01925 |H01_true|(0.30) = [0.0768965197329 +/- 1.53e-14] (z=[7.1028482 +/- 2.99e-8])
-  alpha_s match (true) = [0.2386346950 +/- 4.28e-11]
+  alpha_s algebraic match root (true, const-gamma) = [0.2386346950 +/- 4.28e-11]
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) pi T   [1loop_MSbar               ]: alpha_s=[0.3235691395 +/- 2.14e-11], |H01_const|=[0.09921393531 +/- 1.23e-13] (z=[10.95068 +/- 1.50e-6])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) pi T   [2loop_MSbar_exact_implicit]: alpha_s=[0.2274873197 +/- 3.40e-11], |H01_const|=[0.03043195175 +/- 4.48e-12] (z=[-0.9082842 +/- 1.82e-8])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) pi T   [2loop_MSbar_asymptotic    ]: alpha_s=[0.2261129936 +/- 2.04e-11], |H01_const|=[0.02982326590 +/- 1.56e-12] (z=[-1.013230 +/- 1.70e-8])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 2 pi T [1loop_MSbar               ]: alpha_s=[0.2323406368 +/- 8.86e-12], |H01_const|=[0.03265220383 +/- 4.54e-12] (z=[-0.5254821 +/- 2.51e-9])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 2 pi T [2loop_MSbar_exact_implicit]: alpha_s=[0.1728251544 +/- 5.00e-12], |H01_const|=[0.01222705919 +/- 2.63e-12] (z=[-4.047059 +/- 2.40e-7])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 2 pi T [2loop_MSbar_asymptotic    ]: alpha_s=[0.1688987023 +/- 4.07e-11], |H01_const|=[0.01133418805 +/- 3.48e-12] (z=[-4.201002 +/- 6.10e-8])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 4 pi T [1loop_MSbar               ]: alpha_s=[0.1812408082 +/- 2.97e-12], |H01_const|=[0.01430694271 +/- 1.96e-12] (z=[-3.688458 +/- 1.54e-7])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 4 pi T [2loop_MSbar_exact_implicit]: alpha_s=[0.1400813844 +/- 9.55e-12], |H01_const|=[0.006129443506 +/- 9.19e-14] (z=[-5.098372 +/- 1.91e-7])
+  MS-bar pg (1.5Tc, Tc/Lam=1.24) 4 pi T [2loop_MSbar_asymptotic    ]: alpha_s=[0.1366159349 +/- 4.90e-11], |H01_const|=[0.005647095842 +/- 3.81e-13] (z=[-5.181535 +/- 2.00e-7])
 [3/6] Running Stieltjes/Markov Euclidean-to-lightcone duality bounds & lattice cross-check
 Wrote data/euclidean_lightcone_bounds.json
   Delta_4 K_n resid = 0, S^3 O(w^2)=0, O(w^4)=0
@@ -44,7 +53,7 @@ Wrote data/crossover_boltzmann_map.json
 Wrote data/primary_source_audit.json: n_findings=13, all_verified=True
   E1 [2610.01925]: formula_error factor=4.0 verified=True
   E2 [2610.01925]: formula_error factor=2.0 verified=True
-  E3 [2610.01925]: physics_and_formula_error factor=2.0 verified=True
+  E3 [2610.01925]: formula_error factor=2.0 verified=True
   E4 [2608.12066]: table_error factor=4.0983 verified=True
   E5 [2608.12066]: convention_mismatch_and_typo factor=22026.47 verified=True
   E6 [2601.08221]: table_transcription_error factor=1.225 verified=True
@@ -59,4 +68,4 @@ Wrote data/primary_source_audit.json: n_findings=13, all_verified=True
 Wrote manifest.json (19 files)
 TAMPER_TESTS_REJECTED=16/16
 PYC_COUNT=0
-{"C0_1m_over_4pi": "[0.0552502233313 +/- 1.83e-14]", "api_000_bose_cancel": true, "boltz_0p08_dneff": 0.127841, "c_B_agrees": true, "c_F_agrees": true, "classification": "partial_result", "dalitz_xi_over_1m2xi": "1/9", "gs_kcut_cancel": true, "kappa_eff_UB_1m_c": "[0.01619485159 +/- 8.72e-13]", "kappa_eff_UB_2m_c": "[0.007041651446 +/- 1.08e-13]", "lap4_K_n_resid": "0", "nm_H01_true_as030": "[0.0768965197329 +/- 1.53e-14]", "nm_alpha_s_match": "[0.2386346950 +/- 4.28e-11]", "nrv_eqD8_ratio": "32", "primary_findings": 13, "problem": "PC-013785", "ratio_2608_m1_to_2610": 16.693, "status": "PASS", "tamper_rejected": "16/16"}
+{"C0_1m_over_4pi": "[0.0552502233313 +/- 1.83e-14]", "api_000_bose_cancel": true, "boltz_0p08_dneff": 0.127841, "c_B_agrees": true, "c_F_agrees": true, "classification": "partial_result", "dalitz_xi_over_1m2xi": "1/9", "gs_kcut_cancel": true, "kappa_eff_UB_1m_c": "[0.01619485159 +/- 8.72e-13]", "kappa_eff_UB_2m_c": "[0.007041651446 +/- 1.08e-13]", "lap4_K_n_resid": "0", "nm_1loop_2piT_as": "[0.2323406368 +/- 8.86e-12]", "nm_2loop_2piT_asymp_H01": "[0.01133418805 +/- 3.48e-12]", "nm_2loop_2piT_asymp_as": "[0.1688987023 +/- 4.07e-11]", "nm_2loop_2piT_asymp_z": "[-4.201002 +/- 6.10e-8]", "nm_2loop_2piT_exact_H01": "[0.01222705919 +/- 2.63e-12]", "nm_2loop_2piT_exact_as": "[0.1728251544 +/- 5.00e-12]", "nm_2loop_2piT_exact_z": "[-4.047059 +/- 2.40e-7]", "nm_H01_true_as030": "[0.0768965197329 +/- 1.53e-14]", "nm_alpha_s_match": "[0.2386346950 +/- 4.28e-11]", "nrv_eqD8_ratio": "32", "primary_findings": 13, "problem": "PC-013785", "ratio_2608_m1_to_2610": 16.693, "status": "PASS", "tamper_rejected": "16/16"}

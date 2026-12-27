@@ -42,6 +42,7 @@ cb = json.load(open("data/crossover_boltzmann_map.json"))
 ps = json.load(open("data/primary_source_audit.json"))
 tp = json.load(open("data/tamper_results.json"))
 nm = ac["neubauer_moore_2610_01925_vs_2601_08221"]
+srows = {(r["mu_label"], r["prescription"]): r for r in nm["scale_dependence_mu_pi_2pi_4pi_T"]}
 b08 = [r for r in cb["boltzmann_crossover_2GeV_to_150MeV"] if r["m_a_eV"] == 0.08 and r["mode"] == "momentum_resolved" and r["phi_M"] == 1.0][0]
 summary = {
     "status": "PASS",
@@ -55,6 +56,13 @@ summary = {
     "gs_kcut_cancel": ac["graf_steffen_1008_4528"]["kcut_cancels_exact"],
     "nm_H01_true_as030": nm["H01_NLO_true_at_as030"],
     "nm_alpha_s_match": nm["alpha_s_match_true_central"],
+    "nm_1loop_2piT_as": srows[("2 pi T", "1loop_MSbar")]["alpha_s"],
+    "nm_2loop_2piT_exact_as": srows[("2 pi T", "2loop_MSbar_exact_implicit")]["alpha_s"],
+    "nm_2loop_2piT_exact_H01": srows[("2 pi T", "2loop_MSbar_exact_implicit")]["H01_const_gamma2pi_true_T4"],
+    "nm_2loop_2piT_exact_z": srows[("2 pi T", "2loop_MSbar_exact_implicit")]["z_score_true_vs_lat"],
+    "nm_2loop_2piT_asymp_as": srows[("2 pi T", "2loop_MSbar_asymptotic")]["alpha_s"],
+    "nm_2loop_2piT_asymp_H01": srows[("2 pi T", "2loop_MSbar_asymptotic")]["H01_const_gamma2pi_true_T4"],
+    "nm_2loop_2piT_asymp_z": srows[("2 pi T", "2loop_MSbar_asymptotic")]["z_score_true_vs_lat"],
     "lap4_K_n_resid": el["harmonic_flow_invariance"]["K_n_laplacian_4D_resid"],
     "C0_1m_over_4pi": el["duality_bounds_p0_rate"]["C1_over_4pi"],
     "kappa_eff_UB_1m_c": el["instantiated_2610_01925_bounds"]["kappa_eff_UB_1m_central"],

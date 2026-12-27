@@ -334,10 +334,9 @@ def evaluate_lattice_and_pt_comparison() -> dict:
         val_ir = math.log(1.0 + 4.0 * x**2 / mE_T**2) - (17.0 / 36.0) * x + nlo_shift
         return max(0.0, val_ir)
 
-    pt_scan = []
-    for als in [0.20, 0.23, 0.24, 0.25, 0.27, 0.30, 0.35]:
+    def integrate_nlo_pg(als: float) -> dict:
         pref = 2.0 * (8.0 * als**3 / (16.0 * math.pi**2))  # sigma = 2 rho_chi, Nc=3, Nf=0
-        # Composite Simpson/midpoint on log-transformed grid u = x/(1+x) in (0, 1)
+        # Composite midpoint on log-transformed grid u = x/(1+x) in (0, 1)
         N = 4000
         i01 = 0.0
         i012 = 0.0
@@ -351,14 +350,67 @@ def evaluate_lattice_and_pt_comparison() -> dict:
             i012 += (sw * h012(x) / math.pi) * jac / N
             if x < 60.0:
                 irate += (x**2 * sw / (4.0 * math.pi * math.expm1(x))) * jac / N
-        pt_scan.append({
-            "alpha_s": als,
-            "mE_over_T": round(math.sqrt(4.0 * math.pi * als), 4),
+        # Constant-gamma(2 pi) benchmark (matches 2610.01925 Sec. 5.2 with exact factor of 2):
+        mE_T = math.sqrt(4.0 * math.pi * als)
+        g_2pi = math.log(4.0 / mE_T**2) + (6.0 * z3 / math.pi**2) * math.log(2.0 * math.pi) - 0.992309 + 6.0 * mE_T * c11
+        h01_const = math.pi * pref * g_2pi
+        h012_const = (2.0 / 3.0) * h01_const
+        return {
+            "alpha_s": round(als, 6),
+            "mE_over_T": round(mE_T, 4),
+            "H01_const_gamma2pi_T4": round(h01_const, 5),
+            "H012_const_gamma2pi_T4": round(h012_const, 5),
+            "z_const_vs_2610": round((h01_const - nm_H01) / nm_dH01, 2),
             "H01_over_T4": round(i01, 5),
             "H012_over_T4": round(i012, 5),
             "R012": round(i012 / i01, 5),
+            "ratio_full_to_2610": round(i01 / nm_H01, 3),
+            "z_full_vs_2610": round((i01 - nm_H01) / nm_dH01, 2),
             "fa2_gamma_tot_T4": round(irate, 6),
-        })
+        }
+
+    pt_scan = [integrate_nlo_pg(als) for als in [0.14, 0.17, 0.20, 0.23, 0.24, 0.25, 0.27, 0.30, 0.35]]
+
+    # Exact pure-glue (Nc=3, Nf=0) 1-loop & 2-loop MS-bar scale dependence at T = 1.5 T_c, T_c/Lambda_MSbar = 1.24
+    b0 = 11.0 / (4.0 * math.pi)
+    b1 = 51.0 / (8.0 * math.pi**2)
+    tc_lam = 1.24
+    t_lam = 1.5 * tc_lam
+
+    def als_1l(mu_t: float) -> float:
+        return 1.0 / (b0 * 2.0 * math.log(mu_t * t_lam))
+
+    def als_2l_asymp(mu_t: float) -> float:
+        L = 2.0 * math.log(mu_t * t_lam)
+        return (1.0 / (b0 * L)) * (1.0 - (b1 / b0**2) * math.log(L) / L)
+
+    def als_2l_exact(mu_t: float) -> float:
+        L = 2.0 * math.log(mu_t * t_lam)
+        lo, hi = 0.01, 1.0
+        for _ in range(140):
+            mid = 0.5 * (lo + hi)
+            if 1.0 / (b0 * mid) + (b1 / b0**2) * math.log(b0 * mid / (1.0 + (b1 / b0) * mid)) > L:
+                lo = mid
+            else:
+                hi = mid
+        return 0.5 * (lo + hi)
+
+    scale_dependence = []
+    for label, mult in [("pi T", math.pi), ("2 pi T", 2.0 * math.pi), ("4 pi T", 4.0 * math.pi)]:
+        for presc, als_fn in [
+            ("1loop_MSbar", als_1l),
+            ("2loop_MSbar_exact_implicit", als_2l_exact),
+            ("2loop_MSbar_asymptotic", als_2l_asymp),
+        ]:
+            als_v = als_fn(mult)
+            row = integrate_nlo_pg(als_v)
+            scale_dependence.append({
+                "mu_label": label,
+                "mu_over_T": round(mult, 6),
+                "prescription": presc,
+                "Tc_over_Lambda_MSbar": tc_lam,
+                **row,
+            })
 
     return {
         "neubauer_moore_2610_01925": {
@@ -379,6 +431,15 @@ def evaluate_lattice_and_pt_comparison() -> dict:
             "ratio_flat_0p045_to_2610": round(flat_1p50_H01 / nm_H01, 3),
         },
         "bouzoud_2601_08221_pure_glue_scan": pt_scan,
+        "pure_glue_scale_dependence_1p5Tc": {
+            "Nc": 3,
+            "Nf": 0,
+            "T_over_Tc": 1.5,
+            "Tc_over_Lambda_MSbar": tc_lam,
+            "beta0_exact": "11/(4*pi)",
+            "beta1_exact": "51/(8*pi^2)",
+            "rows": scale_dependence,
+        },
     }
 
 
