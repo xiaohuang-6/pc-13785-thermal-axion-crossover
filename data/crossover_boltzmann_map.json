@@ -65,14 +65,34 @@
       "rho_exact_over_BE_same_n": 1.10988
     },
     {
-      "Delta_Neff_crossover_only": 0.025075,
+      "Delta_Neff_crossover_only": 0.025073,
       "f_a_GeV": 142500000.0,
       "m_a_eV": 0.04,
       "mode": "nm_2610_ceiling",
-      "n_a_over_T3": 0.024906,
-      "phi_M": 0.007041651446,
-      "rho_a_over_T4": 0.051839,
-      "rho_exact_over_BE_same_n": 1.30789
+      "n_a_over_T3": 0.024905,
+      "phi_M": 0.007041160434,
+      "rho_a_over_T4": 0.051837,
+      "rho_exact_over_BE_same_n": 1.30792
+    },
+    {
+      "Delta_Neff_crossover_only": 0.034958,
+      "f_a_GeV": 142500000.0,
+      "m_a_eV": 0.04,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.034495,
+      "phi_M": 0.01125645236,
+      "rho_a_over_T4": 0.072272,
+      "rho_exact_over_BE_same_n": 1.18111
+    },
+    {
+      "Delta_Neff_crossover_only": 0.042366,
+      "f_a_GeV": 142500000.0,
+      "m_a_eV": 0.04,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.041531,
+      "phi_M": 0.01547174429,
+      "rho_a_over_T4": 0.087587,
+      "rho_exact_over_BE_same_n": 1.11755
     },
     {
       "Delta_Neff_crossover_only": 0.127841,
@@ -135,14 +155,34 @@
       "rho_exact_over_BE_same_n": 1.0178
     },
     {
-      "Delta_Neff_crossover_only": 0.05599,
+      "Delta_Neff_crossover_only": 0.055989,
       "f_a_GeV": 71250000.0,
       "m_a_eV": 0.08,
       "mode": "nm_2610_ceiling",
-      "n_a_over_T3": 0.053859,
-      "phi_M": 0.007041651446,
-      "rho_a_over_T4": 0.115754,
+      "n_a_over_T3": 0.053857,
+      "phi_M": 0.007041160434,
+      "rho_a_over_T4": 0.115751,
       "rho_exact_over_BE_same_n": 1.04437
+    },
+    {
+      "Delta_Neff_crossover_only": 0.065154,
+      "f_a_GeV": 71250000.0,
+      "m_a_eV": 0.08,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.061315,
+      "phi_M": 0.01125645236,
+      "rho_a_over_T4": 0.134699,
+      "rho_exact_over_BE_same_n": 1.02234
+    },
+    {
+      "Delta_Neff_crossover_only": 0.070888,
+      "f_a_GeV": 71250000.0,
+      "m_a_eV": 0.08,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.065525,
+      "phi_M": 0.01547174429,
+      "rho_a_over_T4": 0.146552,
+      "rho_exact_over_BE_same_n": 1.01805
     },
     {
       "Delta_Neff_crossover_only": 0.148578,
@@ -205,14 +245,34 @@
       "rho_exact_over_BE_same_n": 1.01214
     },
     {
-      "Delta_Neff_crossover_only": 0.08264,
+      "Delta_Neff_crossover_only": 0.082639,
       "f_a_GeV": 35625000.0,
       "m_a_eV": 0.16,
       "mode": "nm_2610_ceiling",
-      "n_a_over_T3": 0.073587,
-      "phi_M": 0.007041651446,
-      "rho_a_over_T4": 0.17085,
+      "n_a_over_T3": 0.073585,
+      "phi_M": 0.007041160434,
+      "rho_a_over_T4": 0.170847,
       "rho_exact_over_BE_same_n": 1.01673
+    },
+    {
+      "Delta_Neff_crossover_only": 0.093721,
+      "f_a_GeV": 35625000.0,
+      "m_a_eV": 0.16,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.08098,
+      "phi_M": 0.01125645236,
+      "rho_a_over_T4": 0.193759,
+      "rho_exact_over_BE_same_n": 1.01487
+    },
+    {
+      "Delta_Neff_crossover_only": 0.102098,
+      "f_a_GeV": 35625000.0,
+      "m_a_eV": 0.16,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.0865,
+      "phi_M": 0.01547174429,
+      "rho_a_over_T4": 0.211076,
+      "rho_exact_over_BE_same_n": 1.01253
     },
     {
       "Delta_Neff_crossover_only": 0.152759,
@@ -275,14 +335,34 @@
       "rho_exact_over_BE_same_n": 1.00467
     },
     {
-      "Delta_Neff_crossover_only": 0.102742,
+      "Delta_Neff_crossover_only": 0.10274,
       "f_a_GeV": 23750000.0,
       "m_a_eV": 0.24,
       "mode": "nm_2610_ceiling",
-      "n_a_over_T3": 0.086922,
-      "phi_M": 0.007041651446,
-      "rho_a_over_T4": 0.212408,
+      "n_a_over_T3": 0.08692,
+      "phi_M": 0.007041160434,
+      "rho_a_over_T4": 0.212404,
       "rho_exact_over_BE_same_n": 1.01233
+    },
+    {
+      "Delta_Neff_crossover_only": 0.11555,
+      "f_a_GeV": 23750000.0,
+      "m_a_eV": 0.24,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.095239,
+      "phi_M": 0.01125645236,
+      "rho_a_over_T4": 0.238887,
+      "rho_exact_over_BE_same_n": 1.00793
+    },
+    {
+      "Delta_Neff_crossover_only": 0.123798,
+      "f_a_GeV": 23750000.0,
+      "m_a_eV": 0.24,
+      "mode": "nm_2610_ceiling",
+      "n_a_over_T3": 0.100509,
+      "phi_M": 0.01547174429,
+      "rho_a_over_T4": 0.25594,
+      "rho_exact_over_BE_same_n": 1.00505
     }
   ],
   "k_over_T_grid": [

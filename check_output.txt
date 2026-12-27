@@ -33,10 +33,12 @@ Wrote data/arb_perturbative_certs.json
 [3/6] Running Stieltjes/Markov Euclidean-to-lightcone duality bounds & lattice cross-check
 Wrote data/euclidean_lightcone_bounds.json
   Delta_4 K_n resid = 0, S^3 O(w^2)=0, O(w^4)=0
+  3-moment delta(x-2) CE resid = 0, inf/M1 = [0.054869047193945 +/- 3.41e-16]
   p=0 1-moment cert = True, C0/4pi = [0.0552502233313 +/- 1.83e-14]
   p=0 2-moment R=0.4258 cert = True, bound/4pi = [0.0240232405233 +/- 3.22e-15]
   p=1 1-moment cert = True, C1/4pi = [0.139727922766 +/- 1.68e-13]
-  kappa_eff UB (1m central / 2m central / 1m +1sig) = 0.01619 / 0.00704 / 0.01883
+  kappa_eff UB 1m = 0.01619 +/- 0.00263 (+1s=0.01883, +2s=0.02146)
+  kappa_eff UB 2m = 0.00704 +/- 0.00422 (M2+1s=0.01126, M2+2s=0.01547; ratio vs 1mc = 2.30x / 1.44x / 1.05x)
   2608.12066 M1 |H01|/T4 = 0.5959 (band=0.3624, ratio=16.693x)
 [4/6] Running crossover momentum-resolved map, pion unitarity ceiling, and Boltzmann Delta N_eff
 Wrote data/crossover_boltzmann_map.json
@@ -48,7 +50,9 @@ Wrote data/crossover_boltzmann_map.json
   Boltz m_a=0.08 eV [momentum_resolved, phi_M=0.1]: DeltaN_eff=0.10938, dist=0.9756
   Boltz m_a=0.08 eV [momentum_resolved, phi_M=10.0]: DeltaN_eff=0.13458, dist=0.9910
   Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.01619485159]: DeltaN_eff=0.07172, dist=1.0178
-  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.007041651446]: DeltaN_eff=0.05599, dist=1.0444
+  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.007041160434]: DeltaN_eff=0.05599, dist=1.0444
+  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.01125645236]: DeltaN_eff=0.06515, dist=1.0223
+  Boltz m_a=0.08 eV [nm_2610_ceiling, phi_M=0.01547174429]: DeltaN_eff=0.07089, dist=1.0180
 [5/6] Running cross-literature convention unification & E1-E13 primary-source audit
 Wrote data/primary_source_audit.json: n_findings=13, all_verified=True
   E1 [2610.01925]: formula_error factor=4.0 verified=True
@@ -68,4 +72,4 @@ Wrote data/primary_source_audit.json: n_findings=13, all_verified=True
 Wrote manifest.json (19 files)
 TAMPER_TESTS_REJECTED=16/16
 PYC_COUNT=0
-{"C0_1m_over_4pi": "[0.0552502233313 +/- 1.83e-14]", "api_000_bose_cancel": true, "boltz_0p08_dneff": 0.127841, "c_B_agrees": true, "c_F_agrees": true, "classification": "partial_result", "dalitz_xi_over_1m2xi": "1/9", "gs_kcut_cancel": true, "kappa_eff_UB_1m_c": "[0.01619485159 +/- 8.72e-13]", "kappa_eff_UB_2m_c": "[0.007041651446 +/- 1.08e-13]", "lap4_K_n_resid": "0", "nm_1loop_2piT_as": "[0.2323406368 +/- 8.86e-12]", "nm_2loop_2piT_asymp_H01": "[0.01133418805 +/- 3.48e-12]", "nm_2loop_2piT_asymp_as": "[0.1688987023 +/- 4.07e-11]", "nm_2loop_2piT_asymp_z": "[-4.201002 +/- 6.10e-8]", "nm_2loop_2piT_exact_H01": "[0.01222705919 +/- 2.63e-12]", "nm_2loop_2piT_exact_as": "[0.1728251544 +/- 5.00e-12]", "nm_2loop_2piT_exact_z": "[-4.047059 +/- 2.40e-7]", "nm_H01_true_as030": "[0.0768965197329 +/- 1.53e-14]", "nm_alpha_s_match": "[0.2386346950 +/- 4.28e-11]", "nrv_eqD8_ratio": "32", "primary_findings": 13, "problem": "PC-013785", "ratio_2608_m1_to_2610": 16.693, "status": "PASS", "tamper_rejected": "16/16"}
+{"C0_1m_over_4pi": "[0.0552502233313 +/- 1.83e-14]", "api_000_bose_cancel": true, "boltz_0p08_dneff": 0.127841, "c_B_agrees": true, "c_F_agrees": true, "classification": "partial_result", "dalitz_xi_over_1m2xi": "1/9", "gs_kcut_cancel": true, "kappa_eff_UB_1m_c": "[0.01619485159 +/- 8.72e-13]", "kappa_eff_UB_1m_err": "[0.002631096337 +/- 1.08e-13]", "kappa_eff_UB_2m_M2_p1s": "[0.01125645236 +/- 2.65e-12]", "kappa_eff_UB_2m_M2_p2s": "[0.01547174429 +/- 1.42e-12]", "kappa_eff_UB_2m_c": "[0.007041160434 +/- 1.33e-13]", "kappa_eff_UB_2m_err": "[0.004215291929 +/- 5.43e-14]", "lap4_K_n_resid": "0", "nm_1loop_2piT_as": "[0.2323406368 +/- 8.86e-12]", "nm_2loop_2piT_asymp_H01": "[0.01133418805 +/- 3.48e-12]", "nm_2loop_2piT_asymp_as": "[0.1688987023 +/- 4.07e-11]", "nm_2loop_2piT_asymp_z": "[-4.201002 +/- 6.10e-8]", "nm_2loop_2piT_exact_H01": "[0.01222705919 +/- 2.63e-12]", "nm_2loop_2piT_exact_as": "[0.1728251544 +/- 5.00e-12]", "nm_2loop_2piT_exact_z": "[-4.047059 +/- 2.40e-7]", "nm_H01_true_as030": "[0.0768965197329 +/- 1.53e-14]", "nm_alpha_s_match": "[0.2386346950 +/- 4.28e-11]", "no_go_3m_ce_over_M1": "[0.054869047193945 +/- 3.41e-16]", "nrv_eqD8_ratio": "32", "primary_findings": 13, "problem": "PC-013785", "ratio_2608_m1_to_2610": 16.693, "status": "PASS", "tamper_rejected": "16/16"}

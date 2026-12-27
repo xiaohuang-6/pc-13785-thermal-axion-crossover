@@ -443,52 +443,182 @@ def evaluate_lattice_and_pt_comparison() -> dict:
     }
 
 
+def verify_three_moment_counterexample() -> dict:
+    """Verify the exact 3-moment counterexample showing Theorem 3 fails for n >= 3 moments.
+
+    For dnu = h^(0,1) dmu / M_1 = delta(x - 2), the nonnegative test function
+      P(x) = (x^2 - 4)^2 / ((x^2 + 16 pi^2)(x^2 + 36 pi^2))
+    is an exact linear combination c0 + c1 w_2(x) + c2 w_2(x) w_3(x),
+    where w_k(x) = (2 pi k)^2 / (x^2 + (2 pi k)^2). Because P(x) >= 0 and
+    P(x) = 0 iff x = 2 on [0, inf), dnu = delta(x - 2) is uniquely determined
+    by (H_E^(0,1), H_E^(0,1,2), H_E^(0,1,2,3)), yielding a strictly positive infimum.
+    """
+    x, pi_s = sp.symbols("x pi", positive=True)
+    w2 = (4 * pi_s) ** 2 / (x**2 + (4 * pi_s) ** 2)
+    w3 = (6 * pi_s) ** 2 / (x**2 + (6 * pi_s) ** 2)
+    target = (x**2 - 4) ** 2 / ((x**2 + 16 * pi_s**2) * (x**2 + 36 * pi_s**2))
+    c0, c1, c2 = sp.symbols("c0 c1 c2")
+    num = sp.expand(sp.cancel(sp.together(c0 + c1 * w2 + c2 * w2 * w3 - target) * (x**2 + 16 * pi_s**2) * (x**2 + 36 * pi_s**2)))
+    sol = sp.solve(sp.Poly(num, x).coeffs(), [c0, c1, c2])
+    resid = sp.simplify(sol[c0] + sol[c1] * w2 + sol[c2] * w2 * w3 - target)
+    pi_a = arb.pi()
+    z3 = arb(3).zeta()
+    n_eq = z3 / pi_a**2
+    x0 = arb(2)
+    phi0_2 = (x0**2) * (1 + x0**2 / (4 * pi_a**2)) / x0.expm1()
+    rate_over_M1 = phi0_2 / (4 * pi_a)
+    kappa_over_M1 = rate_over_M1 / n_eq
+    return {
+        "unique_measure": "dnu = h^(0,1) dmu / M_1 = delta(x - 2)",
+        "test_function": "(x^2 - 4)^2 / ((x^2 + 16*pi^2)*(x^2 + 36*pi^2))",
+        "kernel_basis": ["1", "w_2", "w_2*w_3"],
+        "c0": str(sp.simplify(sol[c0])),
+        "c1": str(sp.simplify(sol[c1])),
+        "c2": str(sp.simplify(sol[c2])),
+        "sympy_resid": str(resid),
+        "phi0_at_2": phi0_2.str(14),
+        "inf_fa2_gamma_tot_over_M1": rate_over_M1.str(14),
+        "inf_kappa_eff_over_M1": kappa_over_M1.str(12),
+    }
+
+
 def main() -> None:
     out_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
     os.makedirs(out_dir, exist_ok=True)
     harm = verify_harmonic_flow_invariance()
+    ce_3m = verify_three_moment_counterexample()
     R_grid = [0.25, 0.4258, 0.50, 0.60, 0.6667, 0.75]
     dual_p0 = compute_optimal_duals(0, R_grid)
     dual_p1 = compute_optimal_duals(1, R_grid)
     comp = evaluate_lattice_and_pt_comparison()
 
-    # Instantiate exact nonperturbative upper bounds on 2610.01925 T=1.5 T_c (central and +1 sigma)!
-    M1_c = arb("0.0357")
-    M1_hi = arb("0.0415")  # +1 sigma
+    # Instantiate exact nonperturbative upper bounds on 2610.01925 T=1.5 T_c with full uncertainty propagation!
+    M1_c, M1_sig = arb("0.0357"), arb("0.0058")
+    M2_c, M2_sig = arb("0.0152"), arb("0.0091")
+    M1_p1, M1_p2 = M1_c + M1_sig, M1_c + 2 * M1_sig
+    M2_p1, M2_p2 = M2_c + M2_sig, M2_c + 2 * M2_sig
     C0_1 = arb(dual_p0["C1_cert"])
     C1_1 = arb(dual_p1["C1_cert"])
     pi = arb.pi()
     z3 = arb(3).zeta()
     # Gamma_bar_a * f_a^2 / T^3 = (f_a^2 gamma_a^tot / T^4) / (zeta(3)/pi^2)
     n_eq_coeff = z3 / pi**2
-    ub_gamma_1m_c = M1_c * C0_1 / (4 * pi)
-    ub_gamma_1m_hi = M1_hi * C0_1 / (4 * pi)
-    ub_Gbar_1m_c = ub_gamma_1m_c / n_eq_coeff
-    ub_Gbar_1m_hi = ub_gamma_1m_hi / n_eq_coeff
-    ub_rhodot_1m_c = M1_c * C1_1 / (4 * pi)
-    # 2-moment tightened bound at central R_012 = 0.4258
-    b2_p0 = arb(dual_p0["dual_2moment"]["R_0.4258"]["bound_over_4pi"])
-    ub_gamma_2m_c = M1_c * b2_p0
-    ub_Gbar_2m_c = ub_gamma_2m_c / n_eq_coeff
 
-    # Translate to implied upper bound on coupling-normalized decoupling rate Gamma_bar_a / H at T = 430 MeV (1.5 T_c):
-    # H(T) = sqrt(pi^2 g_* / 90) T^2 / M_Pl_red; pure-glue benchmark vs SM g_* ~ 40 (at 430 MeV, g_* ~ 55)
+    # 1-moment bounds (M_1 = 0.0357 +/- 0.0058)
+    ub_gamma_1m_c = M1_c * C0_1 / (4 * pi)
+    ub_gamma_1m_err = M1_sig * C0_1 / (4 * pi)
+    ub_gamma_1m_p1 = M1_p1 * C0_1 / (4 * pi)
+    ub_gamma_1m_p2 = M1_p2 * C0_1 / (4 * pi)
+    ub_Gbar_1m_c = ub_gamma_1m_c / n_eq_coeff
+    ub_Gbar_1m_err = ub_gamma_1m_err / n_eq_coeff
+    ub_Gbar_1m_p1 = ub_gamma_1m_p1 / n_eq_coeff
+    ub_Gbar_1m_p2 = ub_gamma_1m_p2 / n_eq_coeff
+    ub_rhodot_1m_c = M1_c * C1_1 / (4 * pi)
+    ub_rhodot_1m_err = M1_sig * C1_1 / (4 * pi)
+
+    # 2-moment globally valid linear inequality: f_a^2 gamma_a^tot / T^4 <= (alpha * M1 + beta * M2) / (4 pi)
+    # Valid for ALL attainable (M1, M2) because alpha + beta * w_2(x) >= phi_0(x) for all x >= 0!
+    c2_p0 = dual_p0["dual_2moment"]["R_0.4258"]["certificate"]
+    a0, b0 = arb(c2_p0["alpha"]), arb(c2_p0["beta"])
+    ub_gamma_2m_c = (a0 * M1_c + b0 * M2_c) / (4 * pi)
+    ub_gamma_2m_err_m2only = (b0 * M2_sig) / (4 * pi)
+    ub_gamma_2m_err_quad = ((a0 * M1_sig) ** 2 + (b0 * M2_sig) ** 2).sqrt() / (4 * pi)
+    ub_gamma_2m_m2p1 = (a0 * M1_c + b0 * M2_p1) / (4 * pi)
+    ub_gamma_2m_m2p2 = (a0 * M1_c + b0 * M2_p2) / (4 * pi)
+    ub_gamma_2m_joint_p1 = (a0 * M1_p1 + b0 * M2_p1) / (4 * pi)
+    ub_gamma_2m_joint_p2 = (a0 * M1_p2 + b0 * M2_p2) / (4 * pi)
+    ub_Gbar_2m_c = ub_gamma_2m_c / n_eq_coeff
+    ub_Gbar_2m_err_m2only = ub_gamma_2m_err_m2only / n_eq_coeff
+    ub_Gbar_2m_err_quad = ub_gamma_2m_err_quad / n_eq_coeff
+    ub_Gbar_2m_m2p1 = ub_gamma_2m_m2p1 / n_eq_coeff
+    ub_Gbar_2m_m2p2 = ub_gamma_2m_m2p2 / n_eq_coeff
+    ub_Gbar_2m_joint_p1 = ub_gamma_2m_joint_p1 / n_eq_coeff
+    ub_Gbar_2m_joint_p2 = ub_gamma_2m_joint_p2 / n_eq_coeff
+    alpha_frac_p0 = (a0 * M1_c) / (a0 * M1_c + b0 * M2_c)
+
+    # p=1 energy-injection 2-moment linear inequality with uncertainty propagation
+    c2_p1 = dual_p1["dual_2moment"]["R_0.4258"]["certificate"]
+    a1_c, b1_c = arb(c2_p1["alpha"]), arb(c2_p1["beta"])
+    ub_rhodot_2m_c = (a1_c * M1_c + b1_c * M2_c) / (4 * pi)
+    ub_rhodot_2m_err_quad = ((a1_c * M1_sig) ** 2 + (b1_c * M2_sig) ** 2).sqrt() / (4 * pi)
+    ub_rhodot_2m_m2p1 = (a1_c * M1_c + b1_c * M2_p1) / (4 * pi)
+    ub_rhodot_2m_m2p2 = (a1_c * M1_c + b1_c * M2_p2) / (4 * pi)
+
+    # Ratios vs 1-moment bounds (distinguishing fixed-central R=0.4258 vs propagated +1sigma, +2sigma)
+    sharpening_c = ub_Gbar_1m_c / ub_Gbar_2m_c
+    sharpening_m2p1_vs_1mc = ub_Gbar_1m_c / ub_Gbar_2m_m2p1
+    sharpening_m2p2_vs_1mc = ub_Gbar_1m_c / ub_Gbar_2m_m2p2
+    sharpening_joint_p1 = ub_Gbar_1m_p1 / ub_Gbar_2m_joint_p1
+    sharpening_joint_p2 = ub_Gbar_1m_p2 / ub_Gbar_2m_joint_p2
+
     # Note: 2610.01925 is pure glue (N_f=0), so this is strictly an illustrative pure-glue ceiling formula
     # kappa_eff_UB = Gamma_bar_a * f_a^2 / T^3 (compare NRV 2211.03799 dimensional-analysis kappa in {0.01, 0.1}!)
     instantiated_bounds = {
         "M1_central_T4": 0.0357,
+        "M1_err_T4": 0.0058,
         "M1_plus1sig_T4": 0.0415,
+        "M1_plus2sig_T4": 0.0473,
+        "M2_central_T4": 0.0152,
+        "M2_err_T4": 0.0091,
+        "M2_plus1sig_T4": 0.0243,
+        "M2_plus2sig_T4": 0.0334,
         "R012_central": 0.4258,
+        "p0_2m_line_alpha": a0.str(12),
+        "p0_2m_line_beta": b0.str(12),
+        "p0_2m_alpha_M1_fraction_central": round(float(alpha_frac_p0.mid()), 6),
         "fa2_gamma_tot_UB_1m_central_T4": ub_gamma_1m_c.str(10),
-        "fa2_gamma_tot_UB_1m_plus1sig_T4": ub_gamma_1m_hi.str(10),
+        "fa2_gamma_tot_UB_1m_err_T4": ub_gamma_1m_err.str(10),
+        "fa2_gamma_tot_UB_1m_plus1sig_T4": ub_gamma_1m_p1.str(10),
+        "fa2_gamma_tot_UB_1m_plus2sig_T4": ub_gamma_1m_p2.str(10),
         "fa2_gamma_tot_UB_2m_central_T4": ub_gamma_2m_c.str(10),
+        "fa2_gamma_tot_UB_2m_err_m2only_T4": ub_gamma_2m_err_m2only.str(10),
+        "fa2_gamma_tot_UB_2m_err_quad_T4": ub_gamma_2m_err_quad.str(10),
+        "fa2_gamma_tot_UB_2m_M2_plus1sig_T4": ub_gamma_2m_m2p1.str(10),
+        "fa2_gamma_tot_UB_2m_M2_plus2sig_T4": ub_gamma_2m_m2p2.str(10),
+        "fa2_gamma_tot_UB_2m_joint_plus1sig_T4": ub_gamma_2m_joint_p1.str(10),
+        "fa2_gamma_tot_UB_2m_joint_plus2sig_T4": ub_gamma_2m_joint_p2.str(10),
         "kappa_eff_UB_1m_central": ub_Gbar_1m_c.str(10),
-        "kappa_eff_UB_1m_plus1sig": ub_Gbar_1m_hi.str(10),
+        "kappa_eff_UB_1m_err": ub_Gbar_1m_err.str(10),
+        "kappa_eff_UB_1m_plus1sig": ub_Gbar_1m_p1.str(10),
+        "kappa_eff_UB_1m_plus2sig": ub_Gbar_1m_p2.str(10),
         "kappa_eff_UB_2m_central": ub_Gbar_2m_c.str(10),
+        "kappa_eff_UB_2m_err_m2only": ub_Gbar_2m_err_m2only.str(10),
+        "kappa_eff_UB_2m_err_quad": ub_Gbar_2m_err_quad.str(10),
+        "kappa_eff_UB_2m_M2_plus1sig": ub_Gbar_2m_m2p1.str(10),
+        "kappa_eff_UB_2m_M2_plus2sig": ub_Gbar_2m_m2p2.str(10),
+        "kappa_eff_UB_2m_joint_plus1sig": ub_Gbar_2m_joint_p1.str(10),
+        "kappa_eff_UB_2m_joint_plus2sig": ub_Gbar_2m_joint_p2.str(10),
+        "ratio_1m_over_2m_central": round(float(sharpening_c.mid()), 4),
+        "ratio_1mc_over_2m_M2_plus1sig": round(float(sharpening_m2p1_vs_1mc.mid()), 4),
+        "ratio_1mc_over_2m_M2_plus2sig": round(float(sharpening_m2p2_vs_1mc.mid()), 4),
+        "ratio_1m_over_2m_joint_plus1sig": round(float(sharpening_joint_p1.mid()), 4),
+        "ratio_1m_over_2m_joint_plus2sig": round(float(sharpening_joint_p2.mid()), 4),
         "fa2_rhodot_UB_1m_central_T5": ub_rhodot_1m_c.str(10),
+        "fa2_rhodot_UB_1m_err_T5": ub_rhodot_1m_err.str(10),
+        "fa2_rhodot_UB_2m_central_T5": ub_rhodot_2m_c.str(10),
+        "fa2_rhodot_UB_2m_err_quad_T5": ub_rhodot_2m_err_quad.str(10),
+        "fa2_rhodot_UB_2m_M2_plus1sig_T5": ub_rhodot_2m_m2p1.str(10),
+        "fa2_rhodot_UB_2m_M2_plus2sig_T5": ub_rhodot_2m_m2p2.str(10),
         "nrv_2211_03799_kappa_range": [0.01, 0.1],
-        "comparison_note": "If full QCD carried the pure-glue 1.5 T_c value |H_E^(0,1)|/T^4 = 0.0357(58), the model-independent 1-moment ceiling kappa_eff <= " + f"{float(ub_Gbar_1m_c.mid()):.4f}" + " (2-moment: <= " + f"{float(ub_Gbar_2m_c.mid()):.4f}" + ") already rules out NRV's kappa = 0.1 scenario without any analytic continuation!",
-        "lower_bound_no_go_theorem": "For unrestricted nonnegative measure mu >= 0 matching any finite set of rational Matsubara moments (H_E^(0,1), ..., H_E^(0..n)), inf f_a^2 gamma_a^tot / T^4 = 0 identically, attained by two-atom measures mu_eps = c_1 delta(eps) + c_2 delta(1/eps) as eps -> 0^+ (since phi_p(0) = phi_p(inf) = 0). A nonzero lower bound requires an additional IR/UV regularity or monotonicity prior.",
+        "comparison_note": (
+            "If full QCD carried the pure-glue 1.5 T_c moments |H_E^(0,1)|/T^4 = 0.0357(58) and |H_E^(0,1,2)|/T^4 = 0.0152(91), "
+            f"the 1-moment ceiling is kappa_eff <= {float(ub_Gbar_1m_c.mid()):.5f} +/- {float(ub_Gbar_1m_err.mid()):.5f} "
+            f"(+1sig: {float(ub_Gbar_1m_p1.mid()):.5f}, +2sig: {float(ub_Gbar_1m_p2.mid()):.5f}), ruling out NRV kappa = 0.1 by >5.3x at +1sig. "
+            f"Because alpha*M1 is only {float(alpha_frac_p0.mid())*100:.4f}% of the certified 2-moment line (alpha = 1e-5, beta = {float(b0.mid()):.6f}), "
+            f"the 2-moment ceiling is essentially proportional to M2: kappa_eff <= {float(ub_Gbar_2m_c.mid()):.5f} +/- {float(ub_Gbar_2m_err_quad.mid()):.5f} "
+            f"(M2+1sig: {float(ub_Gbar_2m_m2p1.mid()):.5f}, M2+2sig: {float(ub_Gbar_2m_m2p2.mid()):.5f}). "
+            f"Relative to the central 1-moment bound ({float(ub_Gbar_1m_c.mid()):.5f}), the factor is {float(sharpening_c.mid()):.2f}x at central M2, "
+            f"but falls to {float(sharpening_m2p1_vs_1mc.mid()):.2f}x at +1sig and {float(sharpening_m2p2_vs_1mc.mid()):.2f}x at +2sig "
+            f"(joint +1sig/+2sig ratios: {float(sharpening_joint_p1.mid()):.2f}x / {float(sharpening_joint_p2.mid()):.2f}x)."
+        ),
+        "lower_bound_no_go_theorem": (
+            "Restricted strictly to at most two rational Matsubara moments (H_E^(0,1) alone, or the pair H_E^(0,1) and H_E^(0,1,2) with 0 < R_012 < 1): "
+            "for unrestricted nonnegative measure mu >= 0 matching (M_1, M_2), inf f_a^2 gamma_a^tot / T^4 = 0 identically, attained by two-atom measures "
+            "dnu_eps = p_eps delta(x - eps) + (1 - p_eps) delta(x - 1/eps) with p_eps = (R_012 - w_2(1/eps)) / (w_2(eps) - w_2(1/eps)) as eps -> 0^+ "
+            "(since phi_p(0) = phi_p(inf) = 0). Revision 2 withdraws the earlier false claim for >= 3 moments: see three_moment_counterexample "
+            "where dnu = delta(x - 2) is uniquely determined by (H_E^(0,1), H_E^(0,1,2), H_E^(0,1,2,3)) and has infimum 0.054869 M_1 > 0."
+        ),
+        "three_moment_counterexample": ce_3m,
     }
 
     payload = {
@@ -507,10 +637,12 @@ def main() -> None:
     repo_root = os.path.dirname(out_dir)
     print(f"Wrote {os.path.relpath(out_path, repo_root)}")
     print(f"  Delta_4 K_n resid = {harm['K_n_laplacian_4D_resid']}, S^3 O(w^2)={harm['small_sep_S3_avg_O_w2_resid']}, O(w^4)={harm['small_sep_S3_avg_O_w4_resid']}")
+    print(f"  3-moment delta(x-2) CE resid = {ce_3m['sympy_resid']}, inf/M1 = {ce_3m['inf_fa2_gamma_tot_over_M1']}")
     print(f"  p=0 1-moment cert = {dual_p0['cert_1moment']['certified']}, C0/4pi = {dual_p0['C1_over_4pi']}")
     print(f"  p=0 2-moment R=0.4258 cert = {dual_p0['dual_2moment']['R_0.4258']['certificate']['certified']}, bound/4pi = {dual_p0['dual_2moment']['R_0.4258']['bound_over_4pi']}")
     print(f"  p=1 1-moment cert = {dual_p1['cert_1moment']['certified']}, C1/4pi = {dual_p1['C1_over_4pi']}")
-    print(f"  kappa_eff UB (1m central / 2m central / 1m +1sig) = {float(ub_Gbar_1m_c.mid()):.5f} / {float(ub_Gbar_2m_c.mid()):.5f} / {float(ub_Gbar_1m_hi.mid()):.5f}")
+    print(f"  kappa_eff UB 1m = {float(ub_Gbar_1m_c.mid()):.5f} +/- {float(ub_Gbar_1m_err.mid()):.5f} (+1s={float(ub_Gbar_1m_p1.mid()):.5f}, +2s={float(ub_Gbar_1m_p2.mid()):.5f})")
+    print(f"  kappa_eff UB 2m = {float(ub_Gbar_2m_c.mid()):.5f} +/- {float(ub_Gbar_2m_err_quad.mid()):.5f} (M2+1s={float(ub_Gbar_2m_m2p1.mid()):.5f}, M2+2s={float(ub_Gbar_2m_m2p2.mid()):.5f}; ratio vs 1mc = {float(sharpening_c.mid()):.2f}x / {float(sharpening_m2p1_vs_1mc.mid()):.2f}x / {float(sharpening_m2p2_vs_1mc.mid()):.2f}x)")
     print(f"  2608.12066 M1 |H01|/T4 = {comp['bonanno_2608_12066_method1']['H01_total']} (band={comp['bonanno_2608_12066_method1']['H01_band_only']}, ratio={comp['bonanno_2608_12066_method1']['ratio_H01_total_to_2610']}x)")
 
 

@@ -357,12 +357,17 @@ def main() -> None:
     elc_path = os.path.join(out_dir, "euclidean_lightcone_bounds.json")
     kappa_ub_1m = 0.016195
     kappa_ub_2m = 0.007041
+    kappa_ub_2m_m2p1 = 0.011258
+    kappa_ub_2m_m2p2 = 0.015475
     if os.path.exists(elc_path):
         elc_data = json.load(open(elc_path))
         def _mid(s):
             return float(s.strip("[]").split("+/-")[0].strip())
-        kappa_ub_1m = _mid(elc_data["instantiated_2610_01925_bounds"]["kappa_eff_UB_1m_central"])
-        kappa_ub_2m = _mid(elc_data["instantiated_2610_01925_bounds"]["kappa_eff_UB_2m_central"])
+        ib = elc_data["instantiated_2610_01925_bounds"]
+        kappa_ub_1m = _mid(ib["kappa_eff_UB_1m_central"])
+        kappa_ub_2m = _mid(ib["kappa_eff_UB_2m_central"])
+        kappa_ub_2m_m2p1 = _mid(ib["kappa_eff_UB_2m_M2_plus1sig"])
+        kappa_ub_2m_m2p2 = _mid(ib["kappa_eff_UB_2m_M2_plus2sig"])
     boltz_runs = []
     for ma in [0.04, 0.08, 0.16, 0.24]:
         boltz_runs.append(run_boltzmann_crossover(ma, "momentum_resolved", phi_M=1.0))
@@ -372,6 +377,8 @@ def main() -> None:
         boltz_runs.append(run_boltzmann_crossover(ma, "momentum_resolved", phi_M=10.0))
         boltz_runs.append(run_boltzmann_crossover(ma, "nm_2610_ceiling", phi_M=kappa_ub_1m))
         boltz_runs.append(run_boltzmann_crossover(ma, "nm_2610_ceiling", phi_M=kappa_ub_2m))
+        boltz_runs.append(run_boltzmann_crossover(ma, "nm_2610_ceiling", phi_M=kappa_ub_2m_m2p1))
+        boltz_runs.append(run_boltzmann_crossover(ma, "nm_2610_ceiling", phi_M=kappa_ub_2m_m2p2))
 
     # Peak ultrasoft matching uncertainty across (T, k/T)
     max_unc = max(
